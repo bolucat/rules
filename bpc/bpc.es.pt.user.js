@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - es/pt/south america
-// @version         4.4.9.2
+// @version         4.4.9.3
 // @description     Bypass Paywalls of Spanish & Portugese language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.es.pt.user.js
@@ -694,12 +694,15 @@ else if (matchDomain('em.com.br')) {
 }
 
 else if (matchDomain('estadao.com.br')) {
-  if (window.location.pathname.match(/(\.amp$|^\/amp\/)/) || window.location.search.startsWith('?amp')) {
+  if (window.location.pathname.startsWith('/amp/')) {
     amp_unhide_access_hide('="outputValue=\'hide_paywall\'"', '="outputValue=\'show_paywall\'"', 'amp-fx-flying-carpet, div[class^="pAd"], div.ads-container');
   } else {
     let paywall = document.getElementById('paywall-wrapper-iframe-estadao');
     removeDOMElement(paywall);
-    let ads = 'div[class^="styles__Container-sc-"]';
+    let paywall_parent = document.querySelector('div.-paywall-parent[style]');
+    if (paywall_parent)
+      paywall_parent.removeAttribute('style');
+    let ads = 'div[class^="styles__Container-sc-"], div[class^="styles__OutbrainStyled-"], div.touchpoint-slot';
     hideDOMStyle(ads);
   }
 }
