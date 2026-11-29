@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - nl/be
-// @version         4.4.9.1
+// @version         4.4.9.2
 // @description     Bypass Paywalls of Dutch language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.nl.user.js
@@ -137,17 +137,20 @@ else if (matchDomain(be_mediahuis_domains)) {
           iframe.style = 'width: 100%; height: ' + elem.getAttribute('height') + 'px;';
           elem.parentNode.replaceChild(iframe, elem);
         }
+        let lazy_images = article.querySelectorAll('figure button > img[loading="lazy"][style]');
+        for (let elem of lazy_images) {
+          elem.style = 'width: 95%;';
+          if (elem.parentNode.style && elem.parentNode.getAttribute('style').includes('min-height:'))
+            elem.parentNode.style['min-height'] = 'unset';
+        }
+        let main = document.querySelector('main[class]');
+        if (main)
+          main.removeAttribute('class');
         if (mobile) {
           if (article_main) {
             let div_next = document.querySelector('div[id="__next"]');
             if (div_next)
               article.style.width = 0.8 * div_next.offsetWidth + 'px';
-          }
-          let lazy_images = article.querySelectorAll('figure img[loading="lazy"][style]');
-          for (let elem of lazy_images) {
-            elem.style = 'width: 95%;';
-            if (elem.parentNode.style && elem.parentNode.getAttribute('style').includes('min-height:'))
-              elem.parentNode.style['min-height'] = 'unset';
           }
           let figures = article.querySelectorAll('figure div');
           for (let elem of figures) {
@@ -156,22 +159,23 @@ else if (matchDomain(be_mediahuis_domains)) {
             removeDOMElement(svg);
           }
         }
-        let pars = article.querySelectorAll('section > div[style*="font-size:"]:not([id])');
-        if (pars.length < 5)
-          article.firstChild.before(googleSearchToolLink(url));
-        let ads = article_sel + ' div:empty:not([class])';
+        let ads = article_sel + ' div:empty:not([class]), img[src$="image-placeholder.svg"]';
         hideDOMStyle(ads, 2);
       }
     }
     let url = window.location.href;
-    let paywall_sel = 'head > meta[name$="article_ispaidcontent"][content="true"], div[data-testid="paywall-position-inline-paywall"]:not(:empty)';
+    let paywall_sel = 'head > meta[name$="article_ispaidcontent"][content="true"], div[class^="article-body_"]:empty ~ div[data-testid="paywall-position-inline-paywall"]';
     let article_sel = 'main > article';
     let article_main = document.querySelector(article_sel);
     if (!article_main)
       article_sel = 'article[role="article"] div[id]';
     let free = pageContains('div[data-testid="paywall-position-sticky-banner-top"]:not(:empty) span', 'gratis');
-    if (!free.length)
+    if (!free.length && document.querySelector(paywall_sel)) {
+      let main = document.querySelector('main');
+      if (main)
+        main.before(googleSearchToolLink(url));
       getArchive(url, paywall_sel, '', article_sel);
+    }
     let popup = document.querySelector('div[data-testid="close-popup-button"]');
     if (popup)
       popup.click();
