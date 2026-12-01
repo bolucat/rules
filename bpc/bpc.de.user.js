@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - de/at/ch
-// @version         4.4.9.5
+// @version         4.4.9.6
 // @description     Bypass Paywalls of German language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.de.user.js
@@ -250,6 +250,11 @@ else if (matchDomain('boersen-zeitung.de')) {
   }, 2000);
 }
 
+else if (matchDomain('businessinsider.de')) {
+  let ads = 'div.ods-ads__superbanner, div[data-inline="ad"], div.adup-wrap,div.ods-ads__inpage';
+  hideDOMStyle(ads);
+}
+
 else if (matchDomain('cicero.de')) {
   if (!window.location.search.startsWith('?amp')) {
     let url = window.location.href;
@@ -385,10 +390,10 @@ else if (matchDomain('handelsblatt.com')) {
         let paywall = document.querySelector('app-paywall[style="display: block;"]');
         if (paywall) {
           removeDOMElement(paywall, document.querySelector('div#bpc_archive'));
-          let article = document.querySelector('article');
+          let article = document.querySelector('app-storyline-elements');
           if (article) {
             let url = window.location.href;
-            article.after(googleSearchToolLink(url));
+            article.before(googleSearchToolLink(url));
           }
         }
       }, (i + 1) * 1000);
