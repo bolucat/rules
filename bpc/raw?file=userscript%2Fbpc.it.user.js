@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - it
-// @version         4.4.5.1
+// @version         4.5.0.0
 // @description     Bypass Paywalls of Italian language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.it.user.js
@@ -171,7 +171,7 @@ else if (matchDomain('ilmanifesto.it')) {
 else if (matchDomain('ilsole24ore.com')) {
   header_nofix('div.paywalltext', 'div.lock');
   waitDOMAttribute('body', 'BODY', 'style', node => node.removeAttribute('style'), true);
-  let ads = 'div.background-adv, div.abox, div.ob-smartfeed-wrapper, div.s24_adb';
+  let ads = 'div.background-adv, div.abox, div.s-abox, div.s24_adb, span.s-askn';
   hideDOMStyle(ads);
 }
 
