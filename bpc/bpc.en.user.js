@@ -22,15 +22,12 @@
 // @match           *://*.businesstimes.com.sg/*
 // @match           *://*.caravanmagazine.in/*
 // @match           *://*.epoch.org.il/*
-// @match           *://*.europower.no/*
-// @match           *://*.fiskeribladet.no/*
 // @match           *://*.ftm.eu/*
 // @match           *://*.gitflic.ru/*
 // @match           *://*.haaretz.co.il/*
 // @match           *://*.iai.tv/*
 // @match           *://*.independent.ie/*
 // @match           *://*.indiatoday.in/*
-// @match           *://*.intrafish.no/*
 // @match           *://*.ipolitics.ca/*
 // @match           *://*.japantimes.co.jp/*
 // @match           *://*.kathimerini.gr/*
@@ -2896,19 +2893,19 @@ else if (matchDomain('foreignpolicy.com')) {
     if (content_gated) {
       let insider = document.querySelector('body.is-fp-insider');
       if (insider) {
+        func_post = function () {
+          document.querySelectorAll('img[loading="lazy"]').forEach(e => e.removeAttribute('loading'));
+        }
         getJsonUrl('div.content-gated', {rm_class: 'content-gated'}, 'div.content-gated');
-        window.setTimeout(function () {
-          let lazy_images = document.querySelectorAll('img[loading="lazy"]');
-          for (let elem of lazy_images)
-            elem.removeAttribute('loading');
-        }, 1000);
       } else
         content_gated.classList.remove('content-gated');
     }
   }
-  let audio_tts = document.querySelector('div.fp-audio-embed--disabled');
-  if (audio_tts)
-    audio_tts.removeAttribute('class');
+  let audio_tts_overlay = document.querySelector('div.fp-audio-embed--disabled > div.share-dropdown > span.littlefoot');
+  if (audio_tts_overlay) {
+    audio_tts_overlay.parentNode.removeAttribute('class');
+    removeDOMElement(audio_tts_overlay);
+  }
 }
 
 else if (matchDomain('fortune.com')) {

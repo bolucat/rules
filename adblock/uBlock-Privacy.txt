@@ -1,7 +1,7 @@
 ! Title: uBlock filters – Privacy
 ! Expires: 7 days
-! Last modified: Tue, 01 Dec 2026 09:34:58 +0000
-! Diff-Path: ../patches/2026.12.3.682.patch#ublock-privacy
+! Last modified: Fri, 04 Dec 2026 19:08:14 +0000
+! Diff-Path: ../patches/2026.12.4.1430.patch#ublock-privacy
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/privacy.txt ***
@@ -2125,15 +2125,19 @@ tiktok.com##+js(set-local-storage-item, /__tea_cache_events_.*/, $remove$)
 ||pxtrkapp.com^
 /prod/pni/g2i.min.js?
 /prod/pni/fp.min.js?
-fcportables.com,filecatchers.com##+js(rmnt, script, '\x)
+fcportables.com,filecatchers.com##+js(rmnt, script, /'\\x|\^0X/)
 ||suikora.com/api/views
 ||9news.com/*?v=*-*-*-*-$1p,script
 ||kiiitv.com/*?v=*-*-*-*-$1p,script
 ||analytics.aryplus.tv^
-! Merge in resource-abuse.txt
 !#if ext_devbuild
 ||optimizely.com/js/$script,redirect=optimizely.js
 !#endif
+! merkur.de snowplow tracking
+||merkur.de/fdn/bootstrap/$script,1p
+||merkur.de/bi/doop/
+||nuvorel.top/__sr_live/beat
+! Merge in resource-abuse.txt
 ! *** uAssets:filters/resource-abuse.txt ***
 /edgemesh.*.js$script,domain=~edgemesh.com|~edgeno.de
 ||safelinkconverter.com^$script,3p
