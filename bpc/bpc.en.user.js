@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.0.6
+// @version         4.5.0.7
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -525,10 +525,11 @@ else {
           if (og_url_dom) {
             let og_url = og_url_dom.content;
             let article_id = og_url.match(/\w+$/)[0];
-            if (article_id) {
+            if (article_id && !og_url.includes('%')) {
               let url_new = og_url.replace(article_id, str_encode_percent(article_id));
               url_redirect_not_loop(url_new);
-            }
+            } else
+              header_nofix('div.page-heading');
           }
         }
       } else {
@@ -5269,9 +5270,15 @@ else if (matchDomain(usa_penske_media_domains)) {
 }
 
 else if (matchDomain(usa_tribune_domains)) {
-  let paywall_sel = 'div.sspw-wrapper';
+  let paywall_sel = 'div.sspw-wrapper, div[data-type="paywall"]';
   getJsonUrl(paywall_sel, '', 'div.body-copy', {art_class: 'body-copy'});
-  let ads = 'div.dfp-ad, div.bx-slab, div.sbn-widget-body, div#mobile-adhesion';
+  let inert = document.querySelector('div#page[inert]');
+  if (inert)
+    inert.removeAttribute('inert');
+  let noscroll = document.querySelector('html.modal-open');
+  if (noscroll)
+    noscroll.classList.remove('modal-open');
+  let ads = 'div.dfp-ad, div.bx-slab, div.sbn-widget-body, div#mobile-adhesion, div.connext-modal-backdrop';
   hideDOMStyle(ads);
 }
 
