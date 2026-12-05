@@ -270,17 +270,17 @@ iptv() {
 bpc() {
 	mkdir -p bpc
 	pushd bpc || exit 1
- 	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.de.user.js"
-  	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.en.user.js"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.es.pt.user.js"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.fi.se.user.js"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.fr.user.js"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.it.user.js"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.nl.user.js"
+ 	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.de.user.js" -O bpc.de.user.js
+  	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.en.user.js" -O bpc.en.user.js
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.es.pt.user.js" -O bpc.es.pt.user.js
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.fi.se.user.js" -O bpc.fi.se.user.js
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.fr.user.js" -O bpc.fr.user.js
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.it.user.js" -O bpc.it.user.js
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript%2Fbpc.nl.user.js" -O bpc.nl.user.js
 	wget "https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=bpc-paywall-filter.txt" -O bpc-paywall-filter.txt
- 	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass-paywalls-chrome-clean-master.zip"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass-paywalls-firefox-clean-master.zip"
-	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-latest.xpi"
+ 	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass-paywalls-chrome-clean-master.zip" -O bypass-paywalls-chrome-clean-master.zip
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass-paywalls-firefox-clean-master.zip" -O bypass-paywalls-firefox-clean-master.zip
+	wget --content-disposition "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-latest.xpi" -O bypass_paywalls_clean-latest.xpi
 	popd || exit 1
 }
 
