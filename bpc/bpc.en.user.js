@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.0.7
+// @version         4.5.0.8
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -177,6 +177,7 @@ if (matchDomain('nzherald.co.nz')) {
 
 window.setTimeout(function () {
 
+var ca_postmedia_domains = ['calgaryherald.com', 'edmontonjournal.com', 'financialpost.com', 'halifaxherald.com', 'montrealgazette.com', 'nationalpost.com', 'ottawacitizen.com', 'theprovince.com', 'torontosun.com', 'vancouversun.com'];
 var ca_torstar_domains = ['niagarafallsreview.ca', 'stcatharinesstandard.ca', 'thepeterboroughexaminer.com', 'therecord.com', 'thespec.com', 'thestar.com', 'wellandtribune.ca'];
 var ke_nation_media_domains = ['businessdailyafrica.com', 'nation.africa'];
 var medium_custom_domains = ['betterprogramming.pub'];
@@ -524,12 +525,20 @@ else {
           let og_url_dom = document.querySelector('head > meta[property="og:url"][content]');
           if (og_url_dom) {
             let og_url = og_url_dom.content;
-            let article_id = og_url.match(/\w+$/)[0];
-            if (article_id && !og_url.includes('%')) {
-              let url_new = og_url.replace(article_id, str_encode_percent(article_id));
-              url_redirect_not_loop(url_new);
-            } else
-              header_nofix('div.page-heading');
+            let article_id = og_url.match(/[%\w]+$/)[0];
+            if (article_id) {
+              if (!article_id.includes('%')) {
+                let url_new = og_url.replace(article_id, str_encode_percent(article_id));
+                url_redirect_not_loop(url_new);
+              } else {
+                let og_url_orig = og_url.replace(article_id, article_id.split('%').map(x => x && String.fromCharCode(parseInt(x, 16))).join(''));
+                let article = document.querySelector('div.page-heading');
+                if (article) {
+                  article.before(googleSearchToolLink(og_url_orig));
+                  article.before(externalLink(['unwall.app'], 'https://{domain}/{url}', og_url_orig, 'BPC > Try for full article text:'));
+                }
+              }
+            }
           }
         }
       } else {
@@ -2407,6 +2416,12 @@ else if (matchDomain('businessoffashion.com')) {
 
 else if (matchDomain(['businessday.co.za', 'timeslive.co.za'])) {
   let ads = 'div.right-rail__ad, div.b-ads-block, div.vsly-player:empty';
+  hideDOMStyle(ads);
+}
+
+else if (matchDomain(ca_postmedia_domains) || document.querySelector('footer li > a[href*=".postmedia.com/"]')) {
+  getJsonUrl('div.pmd-paywall-trimmed-marker', '', 'p.wp-block-paragraph');
+  let ads = 'div.ad__section-border, div[id^="tbl_"], div.js-widget-content, section.ad, pm-timed-sticky, div[class^="harz"]:has(div[data-slot-id^="ad-"]), div#page ~ div';
   hideDOMStyle(ads);
 }
 
@@ -5539,11 +5554,6 @@ else if (document.querySelector('head > script[src*=".axate.io/"]')) {
 
 else if (document.querySelector('head > meta[property][content^="https://cdn.forumcomm.com/"]')) {
   let ads = 'div.GoogleDfpAd-Content';
-  hideDOMStyle(ads);
-}
-
-else if (document.querySelector('footer li > a[href*=".postmedia.com/"]')) {
-  let ads = 'div.ad__section-border, div[id^="tbl_"], div.js-widget-content, section.ad, pm-timed-sticky, div[class^="harz"]:has(div[data-slot-id^="ad-"])';
   hideDOMStyle(ads);
 }
 

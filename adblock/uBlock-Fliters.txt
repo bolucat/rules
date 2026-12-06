@@ -1,7 +1,7 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Sat, 05 Dec 2026 16:53:16 +0000
-! Diff-Path: ../patches/2026.12.5.1388.patch#ublock-filters
+! Last modified: Sun, 06 Dec 2026 18:31:03 +0000
+! Diff-Path: ../patches/2026.12.6.1306.patch#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/filters.txt ***
@@ -1666,6 +1666,8 @@ haaretz.com##.advert
 avoiderrors.com##+js(nostif, css_class.show)
 avoiderrors.com##.ai-viewport-1.code-block-3.code-block
 avoiderrors.com##[href^="https://www.avoiderrors.com/robinhood"]
+slate.com##+js(nostif, getComputedStyle)
+slate.com##.ad--exco
 slate.com##+js(aeld, , /adbl/i)
 slate.com##+js(nostif, /adbl/i)
 slate.com##.slate-ad
@@ -14137,7 +14139,6 @@ theblissempire.com##+js(aopr, open)
 newsinlevels.com,videosinlevels.com##+js(set, sgpbCanRunAds, true)
 m2list.com##+js(nostif, debugger)
 m2list.com##+js(aopr, Adcash)
-*$script,3p,domain=m2list.com,denyallow=ajax.googleapis.com|cdnjs.cloudflare.com
 @@||posttrack.com/$xhr,1p
 freejav.guru##+js(nostif, disableDeveloperTools)
 freejav.guru##+js(acs, eval, replace)
@@ -15222,7 +15223,7 @@ pinterest.com##+js(json-edit, ..data.*[?.is_promoted==true])
 pinterest.com##+js(json-edit, ..data.*[?.recommendation_reason.reason=="PROMOTED_PIN"])
 pinterest.com##+js(json-edit, ..data.*[?..is_first_party_ad_personalization_enabled])
 pinterest.com##+js(edit-inbound-object, Object.defineProperty, 2, .value.*[?.is_promoted==true])
-@@*$ghide,domain=pinterest.*
+@@||pinterest.com^$ghide
 distrowatch.org##[href*="3cx"]:upward(tbody)
 distrowatch.org##[href^="https://pbxinaflash.com/"]
 ! ubuntudde.com anti-adb
@@ -19895,6 +19896,7 @@ x.com##article[data-testid="tweet"] a[href^="https://linkneverdiel.com"]
 ! x.com##+js(nowoif, twitter.undefined)
 ! x.com##a[href="https://twitter.undefined/"]
 twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.*.home_timeline_urt.instructions.[].entries.[-].content.content.promotion, , propsToMatch, /Home)
+twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion, , propsToMatch, /TweetDetail)
 twitter.com,x.com,~platform.twitter.com##+js(json-prune, data.threaded_conversation_with_injections_v2.instructions.[].entries.[-].content.items.[].item.content.promotion)
 twitter.com,x.com,~platform.twitter.com##+js(json-prune-fetch-response, data.search_by_raw_query.search_timeline.timeline.instructions.[].entries.[-].content.content.promotion, , propsToMatch, /Search)
 jornadaperfecta.com##+js(rmnt, script, ad-block-activated)
@@ -24140,12 +24142,14 @@ sextb.*#@#.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classna
 sextb.*##+js(trusted-replace-argument, HTMLHtmlElement.prototype.hasAttribute, 0, json:"lang", condition, data-adfree)
 @@||sextb.net^$ghide
 @@||sextb.cc^$ghide
-sextb.cc,sextb.net##+js(no-fetch-if, /googlesyndication\.com|doubleclick|4jis50fg/)
+sextb.cc,sextb.net##+js(no-fetch-if, mode:no-cors)
 sextb.cc,sextb.net##+js(aeld, load, adLoaded)
 sextb.cc,sextb.net##+js(aeld, error, adsbygoogle)
-sextb.cc,sextb.net##+js(set, __sxNoAds, true)
+f4splay.vip,f4jav.xyz##+js(nowoif, _blank)
+roshy.tv##+js(rmnt, script, initPopunder)
+||xyz/api/spots/*$frame,3p,redirect=noop.html,domain=sextb.cc|sextb.net
 ||4jis50fg.xyz^$3p,frame,redirect=noop.html
-f4splay.vip##.f4s-pause-ad
+f4jav.xyz,f4splay.vip##.f4s-pause-ad
 ||4jis50fg.xyz^
 audinifer.com,vibuxer.com##+js(rmnt, script, window.open)
 audinifer.com,vibuxer.com##body > div[style*="2147483647"]
@@ -26244,8 +26248,9 @@ whispersinthecorridors.in##.wh-popad
 whispersinthecorridors.in##body:style(overflow: auto !important)
 startpage.com##+js(rpnt, script, /"(?:(?:ad_admiral|adblock_paywall)":[^\,}]*|experiment_id":"(?:hard_block|adblock_paywall)_[^"]*")\,?/, , sedCount, 1)
 wasmarcade.com##+js(nowoif, _blank)
-@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,domain=zeta-ai.io
+||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=noop.js:10,domain=zeta-ai.io
 ||securepubads.g.doubleclick.net/pagead/managed/js/gpt/m*/pubads_impl.js$script,redirect=noop.js,domain=zeta-ai.io
+zeta-ai.io##+js(set, googletag._loaded_, true)
 imgtag.co.kr##+js(nosiif, adsbygoogle)
 imgtag.co.kr##.en-pt--ad
 imgtag.co.kr##.itgp-ad
