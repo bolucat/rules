@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - fr
-// @version         4.4.9.1
+// @version         4.5.0.0
 // @description     Bypass Paywalls of French language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.fr.user.js
@@ -81,13 +81,10 @@ if (matchDomain('actu.fr')) {
 }
 
 else if (matchDomain('alternatives-economiques.fr')) {
-  window.setTimeout(function () {
-    let paywall = document.querySelector('#temp-paywall');
-    removeDOMElement(paywall);
-    let data_ae_poool = document.querySelector('div[data-ae-poool]');
-    if (data_ae_poool)
-      data_ae_poool.removeAttribute('style');
-  }, 1000);
+  let paywall = document.querySelector('div.paywall-fallback');
+  if (paywall)
+    paywall.removeAttribute('class');
+  hideDOMStyle('div#paywall-fallback-message');
 }
 
 else if (matchDomain('aoc.media')) {
@@ -1427,61 +1424,6 @@ else if (matchDomain('lequipe.fr')) {
 else if (matchDomain('lerevenu.com')) {
   let ads = 'div.wrapperAd';
   hideDOMStyle(ads);
-}
-
-else if (matchDomain(['lesechos.fr', 'historia.fr'])) {
-  if (window.location.pathname.startsWith('/amp/')) {
-    ampToHtml();
-  } else {
-    window.setTimeout(function () {
-      let paywall = document.querySelector('div#paywall, div#registerWall');
-      if (paywall) {
-        removeDOMElement(paywall);
-        let filter = /window\.__REACT_QUERY_STATE__\s?=\s?/;
-        let json_script = getSourceJsonScript(filter);
-        if (json_script) {
-          try {
-            let json = JSON.parse(json_script.text.split(filter)[1].split('};')[0] + '}');
-            let data_article = json.queries.find(x => getNestedKeys(x, 'state.data.stripes')).state;
-            let url = window.location.href;
-            let url_loaded = data_article.data.path;
-            if (url_loaded && (!url_loaded.slice(-7).match(/\d+/) || !url.includes(url_loaded.slice(-7))))
-              refreshCurrentTab();
-            else {
-              let json_text = data_article.data.stripes[0].mainContent[0].data.description;
-              let article = document.querySelector('div.post-paywall');
-              if (article) {
-                let contentNode = document.createElement('div');
-                let parser = new DOMParser();
-                let doc = parser.parseFromString('<div class="' + article.className + '">' + json_text + '</div>', 'text/html');
-                let article_new = doc.querySelector('div');
-                article_new.querySelectorAll('img').forEach(e => e.style.width = '100%');
-                let videos = article_new.querySelectorAll('iframe[allow*="fullscreen"][allowfullscreen]');
-                for (let elem of videos) {
-                  elem.removeAttribute('allowfullscreen');
-                  if (mobile)
-                    elem.style.width = '100%';
-                }
-                if (article.parentNode && article_new) {
-                  article.parentNode.replaceChild(article_new, article);
-                  let article_lastnode = document.querySelector('.post-paywall  > :last-child');
-                  if (article_lastnode) {
-                    article_lastnode.setAttribute('style', 'height: auto !important; overflow: hidden !important; max-height: none !important;');
-                  }
-                }
-              }
-              let styleElem = document.head.appendChild(document.createElement('style'));
-              styleElem.innerText = ".post-paywall::after {height: auto !important;}";
-            }
-          } catch (err) {
-            console.log(err);
-          }
-        }
-      }
-      let ads = 'div.sc-1u9r8h-0';
-      hideDOMStyle(ads);
-    }, 500);
-  }
 }
 
 else if (matchDomain('lesinrocks.com')) {
