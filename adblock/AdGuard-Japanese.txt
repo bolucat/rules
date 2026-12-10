@@ -1,10 +1,10 @@
 ![Adblock Plus 2.0]
-! Checksum: pnY+Qv6Vxy0x+kazqlmiQw
-! Diff-Path: ../patches/7/7-s-1796746408-3600.patch
+! Checksum: AVy+79QgfWoUc6dkNYzHrg
+! Diff-Path: ../patches/7/7-s-1796876069-3600.patch
 ! Title: AdGuard Japanese filter
 ! Description: Filter that enables ad blocking on websites in Japanese language.
-! Version: 2.0.79.9
-! TimeUpdated: 2026-12-08T16:09:46+00:00
+! Version: 2.0.79.13
+! TimeUpdated: 2026-12-10T04:13:35+00:00
 ! Expires: 5 days (update frequency)
 ! Homepage: https://github.com/AdguardTeam/AdGuardFilters
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
@@ -27,6 +27,7 @@
 ! not for DNS
 ||ias.rakuten.co.jp^$3p,domain=~rakuten-co.jp|~rakuten.ne.jp
 !
+||da.flvcdn.net^
 ||promo-sp.com^
 ||fod-cm-ad-v.webcdn.stream.ne.jp^
 ||fujckovr.in^
@@ -2002,6 +2003,8 @@ gundamlog.com###more > iframe[src^="https://richlink.blogsys.jp"]
 !
 ! NOTE: Specific rules
 !
+famitsu.com##aside > section:has(> div[class*="_headline"] > div[class*="_headlineWrapper"] > h2 > a[href="/ranking/amazon"])
+toyokeizai.net##.m-article-list > li.m-article-list__item:has(> article > div.ad-container)
 azupro-sokuho.com##.azp-sales
 momon-ga.la##+js(abort-current-script, atob, /document\.currentScript.+insertBefore/)
 automaton-media.com###tspParryGameContainer
@@ -2125,7 +2128,7 @@ news.jp##.postFeed__item--ad
 news.jp##div[style^="min-width:"]:has(> .fundit-ad-placeholder)
 nijiurachan.net##aside[aria-label="DMM広告"]
 vid-snap-player.com##+js(no-window-open-if)
-syosetu.toys###ipob
+syosetu.chat###ipob
 umapch.blog.jp##.t_h ~ a[href^="https://link.amazon/"]
 umapch.blog.jp##.t_h ~ a[href^="https://link.amazon/"] + br
 umapch.blog.jp##.t_h ~ b > span[style="color: rgb(255, 0, 0);"]
@@ -5080,7 +5083,6 @@ townnews.co.jp##.pr-bnr2
 gizmodo.jp###gz-recommendedBottom-outerAd
 knb.ne.jp##.s-banner-top
 knb.ne.jp##.s-flux-bottom
-tv.yahoo.co.jp##.adNm
 dcnenkin.jp##.sc_banner
 dcnenkin.jp##.img_banner
 dcnenkin.jp###modal_mti
@@ -6197,6 +6199,8 @@ xn--gck1f423k.xn--1bvt37a.tools,sugoroku.nerliasaga.jp##div[class^="adContainer"
 contents.game.nifty.com,kantangame.com##.l-n-game__footer:style(height: auto !important;)
 game.nifty.com,kantangame.com##div[id^="quiz_"][id*="banner"][style]
 kantangame.com##.ad_rectangle
+yahoo.co.jp###TBP
+yahoo.co.jp##div[data-rma-id="compositead"]
 yahoo.co.jp###ad-new-ysp
 h-pon.doorblog.jp##div[id^="imobile_ad_"]
 japandesign.ne.jp##.c-box.ad

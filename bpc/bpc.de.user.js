@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - de/at/ch
-// @version         4.4.9.6
+// @version         4.5.0.0
 // @description     Bypass Paywalls of German language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.de.user.js
@@ -197,40 +197,6 @@ else if (matchDomain(['berliner-zeitung.de', 'ostdeutscheallgemeine.com'])) {
   let url = window.location.href;
   getArchive(url, 'div#paywall-tabs', '', 'article');
   let ads = 'div[class^="traffective_"], div[class^="article_billboard-"], div[class*="_ad_"], div[class^="outbrain_"], div[id^="qmn-ad-"], div[style]:empty, div[data-height]';
-  hideDOMStyle(ads);
-}
-
-else if (matchDomain('bild.de')) {
-  func_post = function () {
-    if (mobile) {
-      let lazy_images = document.querySelectorAll('figure img[loading="lazy"][style]');
-      for (let elem of lazy_images) {
-        elem.style = 'width: 95%; margin: 10px;';
-        elem.parentNode.removeAttribute('style');
-      }
-      let header = document.querySelector('article > h2 > span:last-child');
-      if (header)
-        header.style = 'margin: 10px;';
-      let content = document.querySelector('article time ~ div');
-      if (content)
-        content.style = 'margin: 10px;';
-    }
-    let div_empty = document.querySelectorAll('div[style]');
-    for (let elem of div_empty)
-      if (!elem.innerText.length)
-        removeDOMElement(elem);
-    let article = document.querySelector('main > article');
-    if (article) {
-      removeDOMElement(article.querySelector('aside'));
-      if (article.innerText.length < 1500)
-        header_nofix('h2', '', 'BPC > no archive-fix');
-    }
-    let ads = 'article aside > span';
-    hideDOMStyle(ads, 2);
-  }
-  let url = window.location.href;
-  getArchive(url, 'div.offer-module', '', 'article');
-  let ads = 'div.addelivered';
   hideDOMStyle(ads);
 }
 

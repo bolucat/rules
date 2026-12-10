@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.0.8
+// @version         4.5.1.0
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -2420,8 +2420,8 @@ else if (matchDomain(['businessday.co.za', 'timeslive.co.za'])) {
 }
 
 else if (matchDomain(ca_postmedia_domains) || document.querySelector('footer li > a[href*=".postmedia.com/"]')) {
-  getJsonUrl('div.pmd-paywall-trimmed-marker', '', 'p.wp-block-paragraph');
-  let ads = 'div.ad__section-border, div[id^="tbl_"], div.js-widget-content, section.ad, pm-timed-sticky, div[class^="harz"]:has(div[data-slot-id^="ad-"]), div#page ~ div';
+  getJsonUrl('div.pmd-paywall-trimmed-marker', '', 'div.article-content__content-group');
+  let ads = 'div.pm-ad, div.vf3-conversations-list__promo, div#page ~ div';
   hideDOMStyle(ads);
 }
 
@@ -2545,11 +2545,6 @@ else if (matchDomain(['cyclingnews.com', 'livescience.com', 'theweek.com', 'toms
       window.localStorage.removeItem(item);
   }
   hideDOMStyle('div.kiosq-main-layer, div#kiosq-app-paywall-js, div.dfp-leaderboard-container, div#paywall, div.paywall-fade-out');
-}
-
-else if (matchDomain('dailyherald.com')) {
-  let ads = 'div.dhTopAd, div[data-widget-host="revcontent"]';
-  hideDOMStyle(ads);
 }
 
 else if (matchDomain('dallasnews.com')) {
@@ -5284,8 +5279,8 @@ else if (matchDomain(usa_penske_media_domains)) {
   hideDOMStyle(ads);
 }
 
-else if (matchDomain(usa_tribune_domains)) {
-  let paywall_sel = 'div.sspw-wrapper, div[data-type="paywall"]';
+else if (matchDomain(usa_tribune_domains) || matchDomain('dailyherald.com')) {
+  let paywall_sel = 'div.sspw-wrapper, div[data-type$="wall"]';
   getJsonUrl(paywall_sel, '', 'div.body-copy', {art_class: 'body-copy'});
   let inert = document.querySelector('div#page[inert]');
   if (inert)

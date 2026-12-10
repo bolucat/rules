@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - fr
-// @version         4.5.0.0
+// @version         4.5.1.0
 // @description     Bypass Paywalls of French language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.fr.user.js
@@ -361,8 +361,13 @@ else if (matchDomain('atlantico.fr')) {
 }
 
 else if (matchDomain('autohebdo.fr')) {
-  if (window.location.hostname.startsWith('www.') && window.location.pathname.endsWith('.html'))
-    getJsonUrl('div.box-info.yellow', '', 'div.editor', {art_append: 1});
+  if (window.location.pathname.endsWith('.html')) {
+    getJsonUrl('div.premium-disclaimer', '', 'article > p');
+    let premium_art_sel = 'body.post-premium article';
+    hideDOMStyle(premium_art_sel + ' > p, ' + premium_art_sel + ' > figure');
+  }
+  let ads = 'div.stafepress-ad-wrapper';
+  hideDOMStyle(ads);
 }
 
 else if (matchDomain(be_groupe_ipm_domains)) {
