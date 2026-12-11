@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - fr
-// @version         4.5.1.0
+// @version         4.5.1.1
 // @description     Bypass Paywalls of French language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.fr.user.js
@@ -589,6 +589,12 @@ else if (matchDomain('charliehebdo.fr')) {
               });
             }
           });
+        } else {
+          let intro = document.querySelector('div#principal');
+          if (intro) {
+            intro.removeAttribute('id');
+            removeDOMElement(...intro.querySelectorAll('style, button'));
+          }
         }
       }
     }

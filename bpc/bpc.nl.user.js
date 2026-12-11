@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - nl/be
-// @version         4.4.9.2
+// @version         4.5.1.0
 // @description     Bypass Paywalls of Dutch language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.nl.user.js
@@ -9,23 +9,16 @@
 // @supportURL      https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters
 // @license         MIT; https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=LICENSE
 // @noframes
-// @match           *://*.ad.nl/*
 // @match           *://*.adformatie.nl/*
-// @match           *://*.bd.nl/*
-// @match           *://*.bndestem.nl/*
 // @match           *://*.businessam.be/*
 // @match           *://*.businessinsider.nl/*
 // @match           *://*.demorgen.be/*
-// @match           *://*.destentor.nl/*
 // @match           *://*.doorbraak.be/*
-// @match           *://*.ed.nl/*
 // @match           *://*.flair.nl/*
 // @match           *://*.ftm.nl/*
-// @match           *://*.gelderlander.nl/*
 // @match           *://*.groene.nl/*
 // @match           *://*.gva.be/*
 // @match           *://*.hbvl.be/*
-// @match           *://*.hln.be/*
 // @match           *://*.humo.be/*
 // @match           *://*.libelle.nl/*
 // @match           *://*.margriet.nl/*
@@ -34,7 +27,6 @@
 // @match           *://*.nrc.nl/*
 // @match           *://*.parool.nl/*
 // @match           *://*.projectcargojournal.com/*
-// @match           *://*.pzc.nl/*
 // @match           *://*.railfreight.cn/*
 // @match           *://*.railfreight.com/*
 // @match           *://*.railtech.be/*
@@ -43,7 +35,6 @@
 // @match           *://*.taxipro.be/*
 // @match           *://*.tijd.be/*
 // @match           *://*.trouw.nl/*
-// @match           *://*.tubantia.nl/*
 // @match           *://*.vn.nl/*
 // @match           *://*.volkskrant.nl/*
 // @match           *://specials.fd.nl/*
@@ -64,7 +55,6 @@
 window.setTimeout(function () {
 
 var be_mediahuis_domains = ['gva.be', 'hbvl.be', 'nieuwsblad.be', 'standaard.be'];
-var nl_dpg_adr_domains = ['ad.nl', 'bd.nl', 'bndestem.nl', 'destentor.nl', 'ed.nl', 'gelderlander.nl', 'pzc.nl', 'tubantia.nl'];
 var nl_dpg_media_domains = ['demorgen.be', 'flair.nl', 'humo.be', 'libelle.nl', 'margriet.nl', 'parool.nl', 'trouw.nl', 'volkskrant.nl'];
 
 if (matchDomain('adformatie.nl')) {
@@ -169,7 +159,7 @@ else if (matchDomain(be_mediahuis_domains)) {
     let article_main = document.querySelector(article_sel);
     if (!article_main)
       article_sel = 'article[role="article"] div[id]';
-    let free = pageContains('div[data-testid="paywall-position-sticky-banner-top"]:not(:empty) span', 'gratis');
+    let free = pageContains('div[data-testid="paywall-position-sticky-banner-top"]:not(:empty) span', /(gratis|quotidienne)/);
     if (!free.length && document.querySelector(paywall_sel)) {
       let main = document.querySelector('main');
       if (main)
@@ -289,80 +279,6 @@ else if (matchDomain('groene.nl')) {
 
 else if (matchDomain('nationalgeographic.nl')) {
   let ads = 'div#gpt-leaderboard-ad, .breaker-ad:is(div, section)';
-  hideDOMStyle(ads);
-}
-
-else if (matchDomain(nl_dpg_adr_domains.concat(['hln.be']))) {
-  func_post = function () {
-    let article = document.querySelector(article_sel);
-    if (article) {
-      if (mobile) {
-        article.querySelectorAll('div[style*="grid-column-end:"]').forEach(e => e.style.width = article.offsetWidth + 'px');
-      }
-      article.querySelectorAll('div[style*="background-color:"][style*="width:"]:not(:has(> figure))').forEach(e => e.style.width = '85%'); //shades
-      let lazy_images = article.querySelectorAll('img[loading="lazy"][style]:not([style*=";min-width:38px;"])');
-      for (let elem of lazy_images) {
-        elem.style = 'width: 95%;';
-        let parent_style = elem.parentNode.getAttribute('style');
-        if (parent_style && parent_style.includes('min-height:')) {
-          elem.parentNode.removeAttribute('style');
-          elem.parentNode.parentNode.removeAttribute('style');
-        }
-      }
-      let widgets = article.querySelectorAll('div > div > div[old-src]:not([src])');
-      for (let elem of widgets) {
-        let iframe = document.createElement('iframe');
-        iframe.src = elem.getAttribute('old-src');
-        iframe.style = 'width: 100%; border: none;';
-        if (iframe.src.includes('/widgets/') || iframe.src.includes('/playlists/'))
-          iframe.style.height = '400px';
-        elem.parentNode.replaceChild(iframe, elem);
-      }
-      let errors = article.querySelectorAll('div > div[old-src]:not([src]):has(div#main-frame-error)');
-      for (let elem of errors) {
-        let elem_new = document.createElement('iframe');
-        elem_new.src = elem.getAttribute('old-src');
-        elem_new.style = 'width: 100%; height: 400px; border: none;';
-        elem.parentNode.removeAttribute('style');
-        elem.parentNode.replaceChild(elem_new, elem);
-      }
-      let picture_divs = article.querySelectorAll('picture > div[style*="min-height:"]:has(svg)');
-      for (let elem of picture_divs) {
-        elem.parentNode.removeAttribute('style');
-        removeDOMElement(elem);
-      }
-      let video_buttons = article.querySelectorAll('div > button[type="button"]');
-      removeDOMElement(...video_buttons);
-      if (header_img && !article.querySelector('header figure, article > figure, figure > div > svg'))
-        article.firstChild.before(header_img);
-      if (comments)
-        article.appendChild(comments);
-      if (readmore)
-        article.appendChild(readmore);
-      let premium_label = article.querySelector('svg[aria-label="Premium artikel"]');
-      if (premium_label)
-        premium_label.style = 'width: 10%;';
-    }
-    let ads = 'span[style*="background-color:"]:has(> span[style*="min-height:"]), span > br, ' + article_sel + ' div:empty:not([class]), div[style*=";isolation:isolate;"], a[href^="https://www.google.com/preferences/source"]';
-    hideDOMStyle(ads, 2);
-  }
-  let header_img = document.querySelector('div[data-content-type="MEDIA_TOP"]');
-  let comments = document.querySelector('div[data-content-type="SHARE"]');
-  let readmore = document.querySelector('div[data-content-type="CROSS_PROMOTION"]');
-  let url = window.location.href;
-  let article_sel = 'article';
-  let paywall_sel = article_sel + ' svg.premium-indicator[class*="article-premium-indicator"]';
-  let paywall_action = {rm_class: 'premium-indicator'};
-  if (window.location.pathname.includes('~') && !document.querySelector(paywall_sel)) { // regwall
-    let pars = document.querySelectorAll(article_sel + ' div[data-content-type="PARAGRAPH"]');
-    if (pars.length < 3) {
-      if (document.querySelector('div[data-content-type="MEDIA_TOP"] > div > figure'))
-        header_nofix('section.grid', '', 'BPC > regwall (use free account)');
-      getArchive(url, article_sel, {rm_attrib: 'none'}, article_sel);
-    }
-  } else
-    getArchive(url, paywall_sel, paywall_action, article_sel);
-  let ads = 'div.dfp-space';
   hideDOMStyle(ads);
 }
 

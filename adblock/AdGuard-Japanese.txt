@@ -1,10 +1,10 @@
 ![Adblock Plus 2.0]
-! Checksum: AVy+79QgfWoUc6dkNYzHrg
-! Diff-Path: ../patches/7/7-s-1796876069-3600.patch
+! Checksum: JeBWuIHEvDTUDzf9SyRTyA
+! Diff-Path: ../patches/7/7-s-1796915573-3600.patch
 ! Title: AdGuard Japanese filter
 ! Description: Filter that enables ad blocking on websites in Japanese language.
-! Version: 2.0.79.13
-! TimeUpdated: 2026-12-10T04:13:35+00:00
+! Version: 2.0.79.16
+! TimeUpdated: 2026-12-10T15:11:47+00:00
 ! Expires: 5 days (update frequency)
 ! Homepage: https://github.com/AdguardTeam/AdGuardFilters
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
@@ -2003,6 +2003,9 @@ gundamlog.com###more > iframe[src^="https://richlink.blogsys.jp"]
 !
 ! NOTE: Specific rules
 !
+nyahentai.one##div[style^="display: block; width: 100%; height: 100%; position: fixed;"]
+as-web.jp##a[href^="https://tr.adconnect-fcx.jp/ad/p/r"]
+meiwakudenwa.jp##.mwd-phone-ad-advice
 famitsu.com##aside > section:has(> div[class*="_headline"] > div[class*="_headlineWrapper"] > h2 > a[href="/ranking/amazon"])
 toyokeizai.net##.m-article-list > li.m-article-list__item:has(> article > div.ad-container)
 azupro-sokuho.com##.azp-sales
@@ -2306,7 +2309,7 @@ qiita.com##div[id^="TagAdvertisement-"]
 bengo4.com##div[class^="p-static-banner-area"]
 ||bengo4.com/img/topics/article/banner/static-banner-ads/
 javmix.tv###main > div.pop--excl > div[style*="margin: 0 auto 50px auto;"]
-doujinantena.top,momon-ga.la,javmix.tv##.pop--excl > div[style]:has(> div[id^="prm_ad"])
+doujinantena.net,doujinantena.top,momon-ga.la,javmix.tv##.pop--excl > div[style]:has(> div[id^="prm_ad"])
 posfie.com,togetter.com##.amazon_bulk_box
 ! aglint-disable no-invalid-modifiers
 ! aglint-enable no-invalid-modifiers
@@ -3457,7 +3460,7 @@ dic.pixiv.net##div[class*="h-["]:has(> div[id^="adsdk-"])
 ||caloo.jp/js/pc/sticky-ads.js
 anige-sokuhouvip.com###top_center7:has(> div[style="margin-left:-0px;"] > table td > script)
 anige-sokuhouvip.com###entry_outline:has(> a[href=""])
-doujinantena.top##div[style]:has(> div[id^="bnc_ad_"])
+doujinantena.net,doujinantena.top##div[style]:has(> div[id^="bnc_ad_"])
 chobirich.com##.PcGame__mainColumn > h2.game_tit:has(+ div.ad_area)
 books.j-cast.com##div[style^="display: flex; align-items: center; justify-content: space-around; margin: 2rem 0;"]
 autoby.jp##.gam
@@ -3653,7 +3656,7 @@ matomecup.com###left > div.plugin1_outline:has(> div.plugin1_title:contains(ï¼°ï
 voisjp.me,teller.jp##div[id^="im-"]
 goisu.net##.adM
 ||travel.co.jp/js/common/loadadara.js
-tver.jp##+js(json-prune, ads, name sources metrics)
+tver.jp##+js(json-prune, ads, name sources)
 tver.jp##+js(json-prune, data.adData)
 tver.jp##+js(adjust-setTimeout, /nrWrapper\(\)|n\.setTimeoutIds_\.has\(i\)/, 10000)
 ||cdn-ads.api.tv-tokyo.co.jp^$media,redirect=noop-1s.mp4
@@ -5278,7 +5281,7 @@ city.komaki.aichi.jp##a[class^="ad_"]
 ||gamerch.com/s3-assets/images/index/jack/
 gamerch.com##div[style="display:inline-block;width:300px;height:250px;"]
 chisou-media.jp##.p-articleAd--rec--2col
-gadget2ch.com###sidebar-widget > div.pc_text:first-child
+gadget2ch.com##.article-footer > .widget-single-content-bottom a[href^="https://link.amazon"]
 blogterest.net##.blockSide > div.blockWrapper > div.blockBody > center > a[href^="https://al.dmm.co.jp/"] > img
 blogterest.net##.blockAreaMainUpper > div.blockWrapper > div.blockBody > center > a[href^="https://al.dmm.co.jp/"] > img
 fc2ppv.mhx.jp###sidebar
@@ -6657,13 +6660,13 @@ recotripp.com##.ad-aside-big
 recotripp.com##.ad-aside-small
 recotripp.com##.ad-contents
 javmix.tv##div[style$="background: repeating-linear-gradient(45deg, #fff 0, #fff 10px, #eee 10px, #eee 20px); border: 1px solid #eee;"]
-javfan.one,doujinantena.top##.tablink
+javfan.one,doujinantena.net,doujinantena.top##.tablink
 javfan.one###post-data > h2:has(+ div[style^="max-width: 1"][style*="height"][style*="margin: 0 auto"])
 javfan.one##div[style="width: 100%; margin: 50px auto 50px auto;"]
 javfan.one##div[style^="max-width: 480px"][style*="margin"]
 javfan.one##div[style^="max-width: 1"][style*="margin: 100px auto"]
-popjav.in,hpjav.in,book18.fans,pingporn.ru,nyahentai.*,asmr18.fans,twivideo.net,javfan.one,jav.direct,openload.mov,hhmanga.com,doujinantena.top,javmix.tv##div[style^="max-width: 1"][style*="height"][style*="margin: 0 auto"]
-popjav.in,hpjav.in,book18.fans,pingporn.ru,nyahentai.*,asmr18.fans,twivideo.net,javfan.one,jav.direct,openload.mov,hhmanga.com,doujinantena.top,javmix.tv##.home-h:has(+ div[style^="max-width: 1"][style*="height"][style*="margin: 0 auto"])
+popjav.in,hpjav.in,book18.fans,pingporn.ru,nyahentai.*,asmr18.fans,twivideo.net,javfan.one,jav.direct,openload.mov,hhmanga.com,doujinantena.net,doujinantena.top,javmix.tv##div[style^="max-width: 1"][style*="height"][style*="margin: 0 auto"]
+popjav.in,hpjav.in,book18.fans,pingporn.ru,nyahentai.*,asmr18.fans,twivideo.net,javfan.one,jav.direct,openload.mov,hhmanga.com,doujinantena.net,doujinantena.top,javmix.tv##.home-h:has(+ div[style^="max-width: 1"][style*="height"][style*="margin: 0 auto"])
 sankei.com##.main-items > div[id*="static-div-gpt-ad-"] + div[id^="fusion-static-enter"] + .custom-html-feature > hr
 pref.gunma.jp##.footbnr
 naporitansushi.com###ai_widget-5
