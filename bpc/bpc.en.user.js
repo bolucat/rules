@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.1.0
+// @version         4.5.1.1
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -162,18 +162,6 @@ var usa_adv_local_custom_reader_domains = ['huntsvilletimes.com', 'mobilepressre
 
 if (window.top !== window.self && !(matchDomain(['app.historytoday.com', 'appan.newscientist.com', 'magazine.newstatesman.com']) || (window.location.hostname.startsWith('reader.') && matchDomain([].concat(usa_adv_local_domains, usa_adv_local_custom_reader_domains)))))
   return;
-
-if (matchDomain('nzherald.co.nz')) {
-  function nzherald_main() {
-    if (window.Fusion)
-      window.Fusion.globalContent.isPremium = false;
-  }
-  window.setTimeout(function () {
-    insert_script(nzherald_main);
-  }, 100);
-  let banners = '#premium-toaster, div[id$="article-body-ad"]';
-  hideDOMStyle(banners);
-}
 
 window.setTimeout(function () {
 
@@ -471,9 +459,41 @@ else if (matchDomain('nzgeo.com')) {
 }
 
 else if (matchDomain('nzherald.co.nz')) {
-  // use bpc adblocker filter
-  let premium_toaster = '#premium-toaster';
-  hideDOMStyle(premium_toaster);
+  let paywall_sel = 'div[data-test-ui="nzh-premium-badge"]';
+  let paywall = window.location.pathname.includes('/premium/') || document.querySelector(paywall_sel);
+  if (paywall) {
+    let article_content = document.querySelector('section.article__content');
+    if (article_content) {
+      let ellipsis = article_content.querySelector('span.ellipsis');
+      if (ellipsis)
+        ellipsis.classList.remove('ellipsis');
+      let pars = article_content.querySelectorAll('[class][style]:is(p,span)');
+      for (let par of pars) {
+        par.removeAttribute('class');
+        par.removeAttribute('style');
+      }
+      let article_hidden = document.querySelector('div.article-paywall-hide');
+      if (article_hidden) {
+        let hidden_par = article_hidden.querySelector('p[style][class]');
+        if (hidden_par) {
+          let hidden_class = hidden_par.getAttribute('class');
+          let parser = new DOMParser();
+          let hidden_elems = article_hidden.querySelectorAll('.' + hidden_class);
+          for (let elem of hidden_elems) {
+            if (elem.tagName !== 'P') {
+              elem.classList.remove(hidden_class);
+              elem.removeAttribute('style');
+              article_hidden.before(elem);
+            } else {
+              let doc = parser.parseFromString('<div style="margin: 10px 0px; font-size: 1rem; line-height: 1.6">' + elem.innerHTML + '</div>', 'text/html');
+              let content_new = doc.querySelector('div');
+              article_hidden.before(content_new);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 else if (matchDomain('thesaturdaypaper.com.au')) {

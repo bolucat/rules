@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - de/at/ch
-// @version         4.5.1.0
+// @version         4.5.1.1
 // @description     Bypass Paywalls of German language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.de.user.js
@@ -25,7 +25,6 @@
 // @match           *://*.themarket.ch/*
 // @match           *://*.topagrar.com/*
 // @match           *://*.vn.at/*
-// @match           *://*.vol.at/*
 // @connect         archive.fo
 // @connect         archive.is
 // @connect         archive.li
@@ -767,88 +766,6 @@ else if (matchDomain('vn.at')) {
   }
 }
 
-else if (matchDomain('vol.at')) {
-  window.setTimeout(function () {
-    let art_pars_sel = 'article div.content-block--wrapper:not(:empty)';
-    let art_pars = document.querySelectorAll(art_pars_sel);
-    if (art_pars.length && (art_pars.length < 5)) {
-      let article_sel = 'div.vodl-paywall';
-      let article = document.querySelector(article_sel);
-      if (article) {
-        article.classList.remove('vodl-paywall');
-        let json_script = document.querySelector('script#__NUXT_DATA__');
-        if (json_script) {
-          try {
-            let json = JSON.parse(json_script.text);
-            let audio_src = json.find(x => x && typeof x === 'string' && x.endsWith('.mp3'));
-            if (audio_src) {
-              let audio_button = document.querySelector('article header button');
-              if (audio_button) {
-                let audio_new = document.createElement('audio');
-                audio_new.src = audio_src;
-                audio_new.setAttribute('controls', '');
-                audio_button.parentNode.replaceChild(audio_new, audio_button);
-              }
-            }
-            let blocks_obj = json.find(x => x && typeof x === 'object' && x.blocks);
-            if (blocks_obj) {
-              let blocks = json[blocks_obj.blocks];
-              if (!(Array.isArray(blocks) && blocks.length))
-                return;
-              let intro = document.querySelector('div.lead-block');
-              removeDOMElement(intro);
-              let img_header = document.querySelector('article figure img[src]');
-              let img_origin;
-              if (img_header && img_header.src.match(/\.at\/\d/))
-                img_origin = img_header.src.split(/\/\d/)[0];
-              let parser = new DOMParser();
-              let first = true;
-              for (let par of blocks) {
-                let elem = document.createElement('div');
-                let par_type = json[json[par].t];
-                if (['HtmlBlock', 'DCXImage'].includes(par_type)) {
-                  let html = json[json[par].h];
-                  if (first) {
-                    first = false;
-                    if (html.endsWith('</figure>'))
-                      continue;
-                  }
-                  let doc = parser.parseFromString('<div class="content-block--wrapper" style="margin: 20px 0px;">' + html + '</div>', 'text/html');
-                  elem = doc.querySelector('div');
-                  if (par_type === 'HtmlBlock') {
-                    let iframely_link = elem.querySelector('div.iframely-embed > div.iframely-responsive > a[href]');
-                    if (iframely_link) {
-                      elem = document.createElement('a');
-                      elem.href = elem.innerText = iframely_link.href;
-                      elem.appendChild(document.createElement('br'));
-                    }
-                  } else {
-                    let img_hidden = elem.querySelector('img[src^="/"][srcset]');
-                    if (img_hidden && img_origin) {
-                      img_hidden.src = img_hidden.src.replace('https://www.vol.at', img_origin);
-                      img_hidden.removeAttribute('srcset');
-                    }
-                  }
-                } else if (!['Author'].includes(par_type)) {
-                  console.log(par_type);
-                  for (let key in json[par])
-                    console.log(key + ': ' + json[json[par][key]]);
-                }
-                if (elem)
-                  article.appendChild(elem);
-              }
-            }
-          } catch (err) {
-            console.log(err);
-          }
-        }
-      }
-    }
-  }, 1000);
-  let ads = 'div[id^="rm-adslot-"], div.vodl-ad, div[id^="piano_rec"], div.vodl-paywall';
-  hideDOMStyle(ads);
-}
-
 else if (matchDomain('weltkunst.de')) {
   let paywall = document.querySelector('section.paywall');
   if (paywall) {
@@ -920,7 +837,7 @@ else if (matchDomain('welt.de')) {
   let url = window.location.href;
   getArchive(url, 'div.contains_walled_content, div.c-article-paywall', '', 'main header + div');
   addStyle('div.page-content-wrapper {overflow: auto !important; height: auto !important;}');
-  let ads = 'div[data-component="Outbrain"], div[class*="c-ad"], div.q-grey-background';
+  let ads = 'div[data-component="Outbrain"], div[class*="c-ad"], div.q-grey-background, div.addelivered';
   hideDOMStyle(ads);
 }
 
