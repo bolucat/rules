@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - de/at/ch
-// @version         4.5.1.1
+// @version         4.5.1.2
 // @description     Bypass Paywalls of German language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.de.user.js
@@ -25,6 +25,7 @@
 // @match           *://*.themarket.ch/*
 // @match           *://*.topagrar.com/*
 // @match           *://*.vn.at/*
+// @match           *://*.vol.at/*
 // @connect         archive.fo
 // @connect         archive.is
 // @connect         archive.li
@@ -764,6 +765,32 @@ else if (matchDomain('vn.at')) {
     } else
       refreshCurrentTab();
   }
+}
+
+else if (matchDomain('vol.at')) {
+  let art_match = window.location.pathname.match(/\/(\d+)$/);
+  if (art_match) {
+    let article_id = art_match[1];
+    if (article_id) {
+      let article_sel = 'div[data-testid="block-content"]';
+      func_post = function () {
+        let article = document.querySelector(article_sel);
+        if (article) {
+          let content = article.querySelector('div');
+          if (content)
+            content.className = article.getAttribute('class');
+          let iframes = article.querySelectorAll('iframe[style]');
+          for (let elem of iframes) {
+            elem.style.height = '500px';
+            elem.scrolling = 'yes';
+          }
+        }
+      }
+      getJsonUrl('div.paywalled-content', '', article_sel, {art_append: 1}, article_id);
+    }
+  }
+  let ads = 'div[id^="rm-adslot-"], div.vodl-ad, div[id^="piano_rec"], div.vodl-paywall';
+  hideDOMStyle(ads);
 }
 
 else if (matchDomain('weltkunst.de')) {
