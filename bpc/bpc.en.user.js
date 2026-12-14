@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.1.2
+// @version         4.5.1.3
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -5420,6 +5420,39 @@ else if (matchDomain('ynet.co.il')) {
   }
   let overlay = document.querySelector('#yitwall');
   removeDOMElement(overlay);
+}
+
+else if (matchDomain('zerohedge.com')) {
+  let paywall_sel = 'div[class^="PremiumOverlay_container_"]';
+  let article_sel = 'div[class^="NodeContent_body_"]';
+  let paywall = document.querySelector(paywall_sel);
+  if (paywall) {
+    removeDOMElement(paywall);
+    let article = document.querySelector(article_sel);
+    if (article) {
+      let url_src = 'https://cms.zerohedge.com' + window.location.pathname + '?_format=json';
+      fetch(url_src)
+      .then(response => {
+        if (response.ok) {
+          response.json().then(json => {
+            let body = getNestedKeys(json, 'body.0.value');
+            if (body) {
+              article.innerHTML = '';
+              let parser = new DOMParser();
+              let doc = parser.parseFromString('<div>' + body + '</div>', 'text/html');
+              let article_new = doc.querySelector('div');
+              article.appendChild(article_new);
+            }
+          });
+        }
+      });
+    }
+  }
+  let homepage = document.querySelector('div[class^="Page_page_"]');
+  if (homepage)
+    homepage.style = 'padding-top: 50px !important;';
+  let ads = 'div.adv, div.smrt-leaderboard-container';
+  hideDOMStyle(ads);
 }
 
 else if (matchDomain(ke_nation_media_domains)) {
