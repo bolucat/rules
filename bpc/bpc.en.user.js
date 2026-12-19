@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.1.5
+// @version         4.5.1.6
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -4229,7 +4229,7 @@ else if (matchDomain('staradvertiser.com')) {
 }
 
 else if (matchDomain('startribune.com')) {
-  let ads = 'div[data-testid$="-ad"]';
+  let ads = 'div[data-testid$="-ad"], div[data-targeting], div.stn-container-js';
   hideDOMStyle(ads);
 }
 
@@ -4910,6 +4910,228 @@ else if (matchDomain(['thejuggernaut.com', 'jgnt.co'])) {
       }
     }
   }
+}
+
+else if (matchDomain('thekitchn.com')) {
+  let paywall_sel = 'div.Post__inlinePaywallGate';
+  let paywall = document.querySelector(paywall_sel);
+  if (paywall) {
+    removeDOMElement(paywall);
+    let article_sel = 'div.Post__html';
+    let article;
+    let pars = document.querySelectorAll(article_sel);
+    if (pars.length) {
+      pars.forEach(e => e.innerHTML = '');
+      article = pars[0];
+    }
+    if (article) {
+      let next_json_script = document.querySelector('script#__NEXT_DATA__');
+      if (next_json_script) {
+        try {
+          let json = JSON.parse(next_json_script.text);
+          let state = getNestedKeys(json, 'props.pageProps.__APOLLO_STATE__');
+          if (state) {
+            addStyle('article a {font-weight: 600; color: black; text-decoration: underline;}');
+            let margin_style = 'margin: 20px 0px;';
+            function makeDiv(style = '', default_style = true) {
+              let div = document.createElement('div');
+              div.style = style + (default_style ? margin_style : '');
+              return div;
+            }
+            let parser = new DOMParser();
+            let recipe_done = false;
+            for (let key in state) {
+              let item = state[key];
+              let type = item.type;
+              let typename = item.__typename;
+              if (type) {
+                if (['html', 'heading'].includes(type)) {
+                  if (item.data && item.data.html) {
+                    let doc = parser.parseFromString('<div style="' + margin_style + '">' + item.data.html + '</div>', 'text/html');
+                    let par_new = doc.querySelector('div');
+                    article.appendChild(par_new);
+                  }
+                } else if (type === 'sideBySide') {
+                  if (item.data && item.data.html && item.data.image) {
+                    let img_div = makeDiv();
+                    if (item.data.image.url) {
+                      let figure = makeFigure(item.data.image.url, item.data.image.caption);
+                      img_div.appendChild(figure);
+                    }
+                    let html_div = makeDiv();
+                    item.data.html = item.data.html.replace(/\\u003C/g, '<').replace(/\\u003E/g, '>');
+                    let doc = parser.parseFromString('<div>' + item.data.html + '</div>', 'text/html');
+                    let html = doc.querySelector('div');
+                    html_div.appendChild(html);
+                    article.append(img_div, html_div);
+                  }
+                } else if (type === 'recipe') {
+                  function addRecipeGroup(group) {
+                    if (group.__typename && group.items) {
+                      let group_typename = group.__typename;
+                      if (['RecipeIngredientGroup', 'RecipeInstructionGroup'].includes(group_typename)) {
+                        let container = makeDiv();
+                        let list_type = (group_typename === 'RecipeIngredientGroup') ? 'ul' : 'ol';
+                        let list = document.createElement(list_type);
+                        let title_str = group.name.toUpperCase();
+                        let title = makeDiv('font-weight: bold;');
+                        title.innerText = title_str;
+                        for (let ingr of group.items) {
+                          if (ingr.__ref && state[ingr.__ref].__typename) {
+                            let value = state[ingr.__ref];
+                            let val_typename = value.__typename;
+                            if (val_typename === 'RecipeIngredient') {
+                              if (value.html) {
+                                let par = document.createElement('li');
+                                if (value.quantity) {
+                                  let quantity = value.quantity + (value.unit ? ' ' + value.unit : '') + ' ';
+                                  value.html = value.html.replace('>', '>' + quantity);
+                                }
+                                let doc = parser.parseFromString('<div>' + value.html + '</div>', 'text/html');
+                                let par_new = doc.querySelector('div');
+                                list.appendChild(par_new);
+                              }
+                            } else if (val_typename === 'RecipeInstruction') {
+                              if (value.html) {
+                                let doc = parser.parseFromString('<li>' + value.html + '</li>', 'text/html');
+                                let par_new = doc.querySelector('li');
+                                list.appendChild(par_new);
+                              }
+                            }
+                          }
+                        }
+                        if (list.hasChildNodes()) {
+                          container.append(title, list);
+                          article.appendChild(container);
+                        }
+                      }
+                    }
+                  }
+                  if (!recipe_done && item.data) {
+                    recipe_done = true;
+                    if (item.data.title) {
+                      let title = document.createElement('h2');
+                      title.innerText = item.data.title;
+                      article.appendChild(title);
+                      let title_data = [];
+                      let time_arr = ['prep', 'cook'];
+                      for (let time_pre of time_arr) {
+                        let time = item.data[time_pre + 'Time'];
+                        if (time) {
+                          let time_min = time.min / 60;
+                          let duration = time_pre.toUpperCase() + ': ';
+                          let min_hours = Math.trunc(time_min / 60);
+                          if (min_hours)
+                            duration += min_hours + ' hours ';
+                          let min_minutes = time_min % 60;
+                          if (min_minutes)
+                            duration += min_minutes + ' minutes';
+                          if (time.max) {
+                            duration += ' to ';
+                            let time_max = time.max / 60;
+                            let max_hours = Math.trunc(time_max / 60);
+                            if (max_hours)
+                              duration += max_hours + ' hours ';
+                            let max_minutes = time_max % 60;
+                            if (max_minutes)
+                              duration += max_minutes + ' minutes';
+                          }
+                          title_data.push(duration);
+                        }
+                      }
+                      if (item.data.makes)
+                        title_data.push('MAKES: ' + item.data.makes.replace(/^makes\s/i, ''));
+                      if (item.data.serves)
+                        title_data.push('SERVES: ' + item.data.serves);
+                      for (let elem of title_data) {
+                        let par = document.createElement('p');
+                        par.innerText = elem;
+                        article.appendChild(par);
+                      }
+                    }
+                    let group_strs = ['ingredient', 'instruction'];
+                    for (let group_str of group_strs) {
+                      let sub_recipe_groups = getNestedKeys(item, 'data.' + group_str + 'Groups');
+                      if (sub_recipe_groups.length > 1) {
+                        let group_title = makeDiv('font-weight: bold;');
+                        group_title.innerText = group_str.toUpperCase() + 'S';
+                        article.appendChild(group_title);
+                      }
+                      for (let recipe_group of sub_recipe_groups) {
+                        let ref = recipe_group.__ref;
+                        if (ref) {
+                          let recipe_group = state[ref];
+                          if (recipe_group) {
+                            addRecipeGroup(recipe_group);
+                          }
+                        }
+                      }
+                    }
+                    if (item.data.notes) {
+                      let title = makeDiv('font-weight: bold;');
+                      title.innerText = 'RECIPE NOTES';
+                      let doc = parser.parseFromString('<div>' + item.data.notes + '</div>', 'text/html');
+                      let notes = doc.querySelector('div');
+                      article.append(title, notes);
+                    }
+                    if (item.data.nutritionalGuide) {
+                      let ng = item.data.nutritionalGuide;
+                      let title = makeDiv('font-weight: bold;');
+                      title.innerText = 'NUTRITIONAL INFO';
+                      if (ng.labels) {
+                        let labels = document.createElement('ul');
+                        labels.style = margin_style + ' list-style-type: none; column-count: 2;';
+                        for (let label of ng.labels) {
+                          let li = document.createElement('li');
+                          li.innerText = label;
+                          labels.appendChild(li);
+                        }
+                        title.appendChild(labels);
+                      }
+                      article.appendChild(title);
+                      if (ng.primaryNutrients) {
+                        let nutrs = ng.primaryNutrients;
+                        let nutr_div = makeDiv('width: 100%;');
+                        let nutr_title = document.createElement('p');
+                        nutr_title.innerText = 'Per serving, based on ' + ng.servings + ' servings. (% daily value)';
+                        nutr_title.style = 'font-weight: bold;';
+                        let nutr_left = makeDiv('width: 40%; float: left;', false);
+                        let nutr_right = makeDiv('width: 40%; float: right; text-align: right;', false);
+                        if (ng.calories)
+                          nutrs.unshift({label: 'Calories', quantity: ng.calories});
+                        for (let nutr of nutrs) {
+                          if (nutr.label && nutr.quantity) {
+                            let label = document.createElement('p');
+                            label.innerText = nutr.label;
+                            nutr_left.appendChild(label);
+                            let quantity = document.createElement('p');
+                            quantity.innerText = nutr.quantity;
+                            nutr_right.appendChild(quantity);
+                          }
+                        }
+                        nutr_div.append(nutr_title, nutr_left, nutr_right);
+                        article.append(nutr_div, makeDiv('clear: both;'));
+                      }
+                    }
+                  }
+                } else if (type === 'image') {
+                  if (item.data && item.data.url2) {
+                    let figure = makeFigure(item.data.url, item.data.caption, {style: 'width: 100%'});
+                    article.appendChild(figure);
+                  }
+                } else if (!['metadata', 'summary', 'video'].includes(type))
+                  console.log(item)
+              }
+            }
+          }
+        } catch (err) {
+          console.log(err);
+        }
+      }
+    }
+  }
+  let ads = 'div.Ad';
+  hideDOMStyle(ads);
 }
 
 else if (matchDomain('thelampmagazine.com')) {
