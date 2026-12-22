@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - fr
-// @version         4.5.1.2
+// @version         4.5.1.5
 // @description     Bypass Paywalls of French language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.fr.user.js
@@ -1437,7 +1437,7 @@ else if (matchDomain('lerevenu.com')) {
   hideDOMStyle(ads);
 }
 
-else if (matchDomain('lesechos.fr')) {
+else if (domain = matchDomain(['lesechos.fr', 'historia.fr'])) {
   let paywall_sel = 'div#paywall-wrapper, div#registerWall';
   let paywall = document.querySelector(paywall_sel);
   if (paywall) {
@@ -1446,33 +1446,30 @@ else if (matchDomain('lesechos.fr')) {
     let article = document.querySelector(article_sel);
     if (article) {
       let article_header_sel = 'div.article-layout-area-main > span';
-      if (matchDomain('investir.lesechos.fr'))
-        header_nofix(article_header_sel);
-      else {
-        let art_match = window.location.pathname.match(/-(\d+)$/);
-        if (art_match) {
-          let article_id = art_match[1];
-          let url_src = 'https://api.lesechos.fr/api/v1/articles/' + article_id;
-          fetch(url_src)
-          .then(response => {
-            if (response.ok) {
-              response.json().then(json => {
-                let data = getNestedKeys(json, 'stripes.0.mainContent.0.data');
-                if (data && data.slug && window.location.pathname.includes(data.slug) && data.description) {
-                  article.innerHTML = '';
-                  let parser = new DOMParser();
-                  let doc = parser.parseFromString('<div>' + data.description + '</div>', 'text/html');
-                  let article_new = doc.querySelector('div');
-                  article_new.querySelectorAll('iframe[allow*="fullscreen"][allowfullscreen]').forEach(e => e.removeAttribute('allowfullscreen'));
-                  article_new.querySelectorAll('img').forEach(e => e.style = 'width: 100%;');
-                  article_new.querySelectorAll('div.encadre').forEach(e => e.style = 'margin: 20px 0px;');
-                  article.appendChild(article_new);
-                } else
-                  header_nofix(article_header_sel, '', 'BPC > no article content found');
-              })
-            }
-          })
-        }
+      let art_match = window.location.pathname.match(/-(\d+)$/);
+      if (art_match) {
+        let article_id = art_match[1];
+        let api_sub = matchDomain('investir.lesechos.fr') ? 'api-investir' : 'api';
+        let url_src = 'https://' + api_sub + '.' + domain + '/api/v1/articles/' + article_id;
+        fetch(url_src)
+        .then(response => {
+          if (response.ok) {
+            response.json().then(json => {
+              let data = getNestedKeys(json, 'stripes.0.mainContent.0.data');
+              if (data && data.id && (data.id === parseInt(article_id)) && data.description) {
+                article.innerHTML = '';
+                let parser = new DOMParser();
+                let doc = parser.parseFromString('<div>' + data.description + '</div>', 'text/html');
+                let article_new = doc.querySelector('div');
+                article_new.querySelectorAll('iframe[allow*="fullscreen"][allowfullscreen]').forEach(e => e.removeAttribute('allowfullscreen'));
+                article_new.querySelectorAll('img').forEach(e => e.style = 'width: 100%;');
+                article_new.querySelectorAll('div.encadre').forEach(e => e.style = 'margin: 20px 0px;');
+                article.appendChild(article_new);
+              } else
+                header_nofix(article_header_sel, '', 'BPC > no article content found');
+            })
+          }
+        })
       }
     }
   }
