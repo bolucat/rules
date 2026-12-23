@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.1.6
+// @version         4.5.1.7
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -1422,43 +1422,55 @@ else if (matchDomain('adweek.com')) {
 }
 
 else if (matchDomain('ajc.com')) {
-  let paygate = document.querySelector('div.story-paygate_placeholder');
-  if (paygate)
-    paygate.removeAttribute('class');
-  else {
-    let article_paywall = document.querySelectorAll('article.is-paywalled');
-    if (article_paywall.length) {
-      let intro_len = document.querySelectorAll('article:not(.is-paywalled) > p').length;
-      let art_pars = document.querySelectorAll('article.is-paywalled > p');
-      article_paywall.forEach(e => e.classList.remove('is-paywalled'));
-      let scripts = document.querySelectorAll('script:not([src], [type])');
-      let json_script;
-      let script_start = 'self.__next_f.push([1,"';
-      for (let script of scripts) {
-        if (script.text.startsWith(script_start)) {
-          if (script.text.includes('{\\"contentData\\":')) {
-            json_script = script;
-            break;
-          }
-        }
-      }
-      if (json_script) {
-        let json_pars_text = json_script.text.split('{\\"contentData\\":')[1].split(',\\"contentMeta\\":{')[0].replace(/\\"/g, '"').replace(/\\\"/g, '\"');
-        try {
-          let json_pars = JSON.parse(json_pars_text).content_elements.filter(e => e.type === 'text' && e.content);
-          let par_nr = intro_len;
-          for (let par of art_pars) {
-            par.innerHTML = json_pars[par_nr].content;
-            par_nr++;
-          }
-        } catch (err) {
-          console.log(err);
+  let article_paywall = document.querySelectorAll('article.is-paywalled');
+  if (article_paywall.length) {
+    let intro_len = document.querySelectorAll('article:not(.is-paywalled) > p').length;
+    let art_pars = document.querySelectorAll('article.is-paywalled > p, article.is-paywalled div.hidden > p');
+    article_paywall.forEach(e => e.classList.remove('is-paywalled'));
+    let scripts = document.querySelectorAll('script:not([src], [type])');
+    let json_script;
+    let script_start = 'self.__next_f.push([1,"';
+    for (let script of scripts) {
+      if (script.text.startsWith(script_start)) {
+        if (script.text.includes('{\\"contentData\\":')) {
+          json_script = script;
+          break;
         }
       }
     }
+    if (json_script) {
+      let json_pars_text = json_script.text.split('{\\"contentData\\":')[1].split(',\\"contentMeta\\":')[0].replace(/\\"/g, '"').replace(/\\\"/g, '\"');
+      try {
+        let json_pars = JSON.parse(json_pars_text).content_elements.filter(e => e.type === 'text' && e.content);
+        let par_encoded = false;
+        let par_nr = intro_len;
+        for (let par of art_pars) {
+          if (json_pars[par_nr]) {
+            let content = json_pars[par_nr].content;
+            par.innerHTML = content;
+            if (!par_encoded) {
+              let content_match = content.match(/^\$(\w{2})/);
+              if (content_match) {
+                par_encoded = true;
+                let script_enc_two = json_script.previousSibling;
+                let script_enc_one = script_enc_two.previousSibling;
+                if ((script_enc_one.tagName === 'SCRIPT') && (script_enc_two.tagName === 'SCRIPT')) {
+                  let filter = new RegExp('}]\\\\n' + content_match[1] + ':' + '\\w{4},');
+                  if (script_enc_one.innerText.match(filter) && script_enc_two.innerText.includes('([1,"')) {
+                    let content_new = (script_enc_one.innerText.split(filter)[1].split('"])')[0] + script_enc_two.innerText.split('([1,"')[1].split('"])')[0]).replace(/\\u003c/gi, '<').replace(/\\u003e/gi, '>').replace(/\\"/g, '"');
+                    par.innerHTML = content_new;
+                  }
+                }
+              }
+            }
+            par_nr++;
+          }
+        }
+      } catch (err) {
+        console.log(err);
+      }
+    }
   }
-  let video_blocker = document.querySelector('div.video-blocker');
-  removeDOMElement(video_blocker);
   let ads = 'div.arc_ad, div.above-header-ad';
   hideDOMStyle(ads);
 }
@@ -5392,7 +5404,7 @@ else if (domain = matchDomain(usa_craincomm_domains)) {
               let par_new;
               if (['header', 'text'].includes(par.type)) {
                 if (par.content) {
-                  let doc = parser.parseFromString('<p class="c-paragraph">' + par.content + '</p>', 'text/html');
+                  let doc = parser.parseFromString('<p class="c-paragraph"' + (par.type === 'header' ? ' style="font-weight: bold"' : '') + '>' + par.content + '</p>', 'text/html');
                   par_new = doc.querySelector('p');
                 }
               } else if (par.type === 'image') {

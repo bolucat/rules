@@ -4,7 +4,7 @@
 ! Homepage: https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters
 ! License: MIT; https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=LICENSE
 ! Last modified: 
-! Version: 4.5.1.0
+! Version: 4.5.1.1
 
 ! General
 
@@ -29,7 +29,7 @@
 ||js.pelcro.com^$script,third-party
 /xbuilder/experience/execute$xmlhttprequest,domain=~frontline.thehindu.com|~thedispatch.com
 @@||piano.io^$domain=japantimes.co.jp
-@@||tinypass.com^$script,domain=ajc.com|thelogic.co
+@@||tinypass.com^$script,domain=thelogic.co
 ||api.pico.tools/client/query/*$xmlhttprequest,~third-party
 ||api.pico.tools/popup/null/*$xmlhttprequest,~third-party
 gadget.pico.tools##+js(json-prune, locked)
@@ -57,10 +57,6 @@ abqjournal.com##+js(rc, lab-paywall-locked, div.lab-paywall-locked, stay)
 ||abril.com.br/*/abril-paywall/$script,~third-party
 adweek.com##+js(cookie-remover, blaize_session)
 ||adweek.com/wp-content/plugins/adw-zephr/$script,~third-party
-ajc.com##+js(ra, class, div.story-paygate_placeholder, stay)
-ajc.com##div.video-blocker
-ajc.com##+js(set, window.Fusion.globalContent._id, 0)
-ajc.com##+js(set, window.Fusion.globalContent.content_restrictions.content_code, 0)
 alternatives-economiques.fr##+js(ra, class, div.paywall-fallback, stay)
 alternatives-economiques.fr##div#paywall-fallback-message
 ambito.com##+js(cookie-remover, TDNotesRead)
@@ -784,7 +780,6 @@ skepticalinquirer.org##+js(rc, google-bot, div.google-bot, stay)
 solarserver.de##+js(ra, style, div.paywall, stay)
 solarserver.de##+js(ra, class, div.paywall-blurred, stay)
 solarserver.de##div.paywall-box
-/\.solicitorsjournal\.com\/_next\/static\/chunks\/\d.+\.js/$script,domain=solicitorsjournal.com,~third-party
 ||southernstar.ie/js/tollbridge.js$script,~third-party
 spectator.org##+js(cookie-remover, /pw$/)
 speakup.it##div.paywall-container
