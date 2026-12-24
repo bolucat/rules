@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.1.7
+// @version         4.5.1.9
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -29,6 +29,7 @@
 // @match           *://*.independent.ie/*
 // @match           *://*.indiatoday.in/*
 // @match           *://*.ipolitics.ca/*
+// @match           *://*.irishmirror.ie/*
 // @match           *://*.japantimes.co.jp/*
 // @match           *://*.kathimerini.gr/*
 // @match           *://*.livelaw.in/*
@@ -42,6 +43,7 @@
 // @match           *://*.stcatharinesstandard.ca/*
 // @match           *://*.the-star.co.ke/*
 // @match           *://*.theleaflet.in/*
+// @match           *://*.thesun.ie/*
 // @match           *://*.uxdesign.cc/*
 // @match           *://*.wellandtribune.ca/*
 // @connect         archive.fo
@@ -219,7 +221,7 @@ if (matchDomain('medium.com') || matchDomain(medium_custom_domains) || document.
   }, 1000);
 }
 
-else if (window.location.hostname.match(/\.(uk|com|net)$/) && (matchDomain(uk_reach_domains) || document.querySelector('footer a[href="https://jobs.reachplc.com/jobs"]'))) {
+else if (window.location.hostname.match(/\.(uk|ie|com|net)$/) && (matchDomain(uk_reach_domains) || document.querySelector('footer a[href="https://jobs.reachplc.com/jobs"]'))) {
   let ads = document.querySelectorAll("div#superbanner, div.ad-wrapper, div[id^='div-gpt-ad-'], div.gpt");
   removeDOMElement(...ads);
   hideDOMStyle("div.taboola-above-article, div[id^='mantis-recommender-'], div#ovp-primis, div[data-testid^='commercial-'], div[data-tmdatatrack-type='commercial'], div[class*='_commercial_'], div[data-tmdatatrack='non-content-unit'], div#tbl-next-up, div#dd-placeholder:empty, div#pp-prompt");
@@ -843,9 +845,9 @@ else if (matchDomain('economist.com')) {
     let paywall = document.querySelector('div#tp-regwall');
     if (paywall) {
       removeDOMElement(paywall);
-      let article = document.querySelector('main p[data-component="paragraph"]');
+      let article = document.querySelector('main p[data-component="paragraph"]') || document.querySelector('main > div:nth-child(2) p');
       if (article) {
-        if (!window.location.pathname.match(/\/(podcasts|the-world-in-brief)\//)) {
+        if (!window.location.pathname.startsWith('/the-world-in-brief/')) {
           let url = window.location.href;
           article.before(externalLink(['freedium-mirror.cfd'], 'https://{domain}/{url}', url, 'BPC > Try for full article text:'));
         } else

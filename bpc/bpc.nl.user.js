@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - nl/be
-// @version         4.5.1.0
+// @version         4.5.2.0
 // @description     Bypass Paywalls of Dutch language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.nl.user.js
@@ -14,14 +14,11 @@
 // @match           *://*.businessinsider.nl/*
 // @match           *://*.demorgen.be/*
 // @match           *://*.doorbraak.be/*
-// @match           *://*.flair.nl/*
 // @match           *://*.ftm.nl/*
 // @match           *://*.groene.nl/*
 // @match           *://*.gva.be/*
 // @match           *://*.hbvl.be/*
 // @match           *://*.humo.be/*
-// @match           *://*.libelle.nl/*
-// @match           *://*.margriet.nl/*
 // @match           *://*.nationalgeographic.nl/*
 // @match           *://*.nieuwsblad.be/*
 // @match           *://*.nrc.nl/*
@@ -55,7 +52,7 @@
 window.setTimeout(function () {
 
 var be_mediahuis_domains = ['gva.be', 'hbvl.be', 'nieuwsblad.be', 'standaard.be'];
-var nl_dpg_media_domains = ['demorgen.be', 'flair.nl', 'humo.be', 'libelle.nl', 'margriet.nl', 'parool.nl', 'trouw.nl', 'volkskrant.nl'];
+var nl_dpg_media_domains = ['demorgen.be', 'humo.be', 'parool.nl', 'trouw.nl', 'volkskrant.nl'];
 
 if (matchDomain('adformatie.nl')) {
   document.querySelectorAll('iframe[uc-src]').forEach(e => e.src = e.getAttribute('uc-src'));
@@ -283,8 +280,7 @@ else if (matchDomain('nationalgeographic.nl')) {
 }
 
 else if (matchDomain(nl_dpg_media_domains)) {
-  setCookie('TID_ID', '', '', '/', 0);
-  let banners = 'aside[data-temptation-position^="ARTICLE_"], div[data-temptation-position^="PAGE_"], div[class^="ad--"], div[id^="article_paragraph_"], div[data-advert-orig-id], div[class$="1-container"]';
+  let banners = 'aside[data-temptation-position^="ARTICLE_"], div[data-temptation-position^="PAGE_"], div[class^="ad--"], div[id^="article_paragraph_"], div[data-advert-orig-id], div[class$="1-container"], div.zhnszs0';
   hideDOMStyle(banners);
   window.setTimeout(function () {
     document.querySelectorAll('[class^="artstyle__"][style="display: none;"]').forEach(e => e.removeAttribute('style'));

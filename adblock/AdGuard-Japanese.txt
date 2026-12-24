@@ -1,10 +1,10 @@
 ![Adblock Plus 2.0]
-! Checksum: 367Rr82gejuqTE7i+Gd++A
-! Diff-Path: ../patches/7/7-s-1798042300-3600.patch
+! Checksum: LmTbaed6GjPT5LygDn7iSQ
+! Diff-Path: ../patches/7/7-s-1798114378-3600.patch
 ! Title: AdGuard Japanese filter
 ! Description: Filter that enables ad blocking on websites in Japanese language.
-! Version: 2.0.79.57
-! TimeUpdated: 2026-12-23T16:10:45+00:00
+! Version: 2.0.79.62
+! TimeUpdated: 2026-12-24T12:12:14+00:00
 ! Expires: 5 days (update frequency)
 ! Homepage: https://github.com/AdguardTeam/AdGuardFilters
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
@@ -463,6 +463,8 @@
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247367
 hitorikoubou.com,erotaredogaonly.xyz,hirotron.com,jyankuotakarakanteidan.blogspot.com,lyrics-jpop.net,marvelousact.hatenablog.jp,masa-web.jp,monte-carlo-lab.pages.dev,presscarry.com,travel-bookmark.net,momoiroadult.com##+js(set-constant, __ninjaAdMaxAbdLoaded, true)
 !
+! https://github.com/AdguardTeam/AdguardFilters/issues/250515
+!+ NOT_PLATFORM(ext_chromium_mv3, ext_ff)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/250158
 knshow.com##+js(set-local-storage-item, abw, 0)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/249854
@@ -475,8 +477,6 @@ fujiyama.tv#@#.ad-slot
 ! www.slorepo.com anti-adb
 slorepo.com##+js(no-setTimeout-if, bait)
 slorepo.com##+js(prevent-fetch, doubleclick.net)
-! https://github.com/AdguardTeam/AdguardFilters/issues/244783
-||plicy.net/Js/pw-guard.js
 ! https://github.com/AdguardTeam/AdguardFilters/issues/242937
 onepiecelabs.tonuriaz.info##+js(no-setTimeout-if, /resolve|native/, 300)
 ! fuucdayo.com anti-adb
@@ -2006,6 +2006,7 @@ gundamlog.com###more > iframe[src^="https://richlink.blogsys.jp"]
 !
 ! NOTE: Specific rules
 !
+||digimart.net/app/public/js/widgets.js$domain=snrec.jp
 ||goldennews.blog.jp/js/article_top_
 goldennews.blog.jp##div[class$="sale-wrapper"]
 goldennews.blog.jp##div.article-main2 > div.reprint + div[style^="margin: "]:has(> div > div > div > a[href^="https://www.amazon.co.jp/dp/"])
@@ -2028,7 +2029,7 @@ goxfile.net##.ad-preview-overlay
 roboin.io##article > article > h1 ~ div[class^="_"]:has(> div > ins.adsbygoogle)
 kotaro269.com###pc-footer-ad
 eiga.com,kochinews.co.jp,libre-co.com,livedoor.com,living.jp,mobagate.net,news.infoseek.co.jp##.ad-box
-/\.com\/[0-9a-z]+\/[A-Za-z]+\?z=\d+$/$script,~3p,domain=matomeantena.com|nullpoantenna.com
+/\.com\/[0-9a-z]+\/[A-Za-z]+\?z=[0-9]+$/$script,~3p,match-case,domain=matomeantena.com|nullpoantenna.com
 matomeantena.com,nullpoantenna.com##+js(abort-current-script, document.createElement, /(adu|wipe)\.js/)
 matomeantena.com,nullpoantenna.com##.list > li:has(> span.text > a[href^="/feed-click/"][rel^="noopener noreferrer"])
 ||kosei.hitorikoubou.com/assets/admax-result.js
@@ -11190,6 +11191,7 @@ dev-dev.net,hamusoku.com,poweruse.seesaa.net,2ch.logpo.jp,mt-soft.sakura.ne.jp,h
 bukknas.hatenablog.com,komykomy7.hatenablog.jp,cofure.hatenablog.com,fireyoshida.com,comic11.hatenablog.com,blog.munieru.jp,anou4649.hatenablog.com,nomolk.hatenablog.com,moognyk.jp,noaboutsnote.hatenablog.com##.hatena-asin-detail
 ogeji.hatenablog.com##.entry-content > .code ~ table[style*="width:300px"]
 wiki.seesaa.jp##.ad-boomapp
+||googletagmanager.com/gtm.js$domain=ejje.weblio.jp
 ||weblio.jp/e7/jsad/
 ejje.weblio.jp##.sideBlock:has(> div.adlantiss_frame)
 ejje.weblio.jp##.sideBlock:has(> div.indexSideAdTop)
