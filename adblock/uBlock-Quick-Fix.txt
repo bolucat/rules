@@ -1,7 +1,7 @@
 ! Title: uBlock filters – Quick fixes
 ! Expires: 12 hours
-! Last modified: Thu, 24 Dec 2026 13:17:21 +0000
-! Diff-Path: ../patches/2026.12.24.1272.patch#ublock-quick-fixes
+! Last modified: Fri, 25 Dec 2026 21:50:17 +0000
+! Diff-Path: ../patches/2026.12.25.1332.patch#ublock-quick-fixes
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/quick-fixes.txt ***
@@ -283,6 +283,7 @@ bg-gledai.video,gledaitv.*,cdn.gledaitv.*##.stop-drundrundrun:remove()
 @@||ads.*.js|$script,3p,domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
 @@||ads.*.js?$script,3p,domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
 @@||kupuvamsamo.online/adserver.js$domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
+@@||usrpubtrck.com/ut/hb.php$xhr,domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
 @@||seir-sanduk.com^$script,1p
 faqwiki.us##+js(nostif, .offsetHeight>0)
 faqwiki.*##+js(rmnt, script, /adblock/i)
@@ -457,6 +458,8 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 ||intercelestial.com^$~doc,~beacon
 ||pahe.plus^$~doc
 *$script,1p,redirect-rule=noopjs,domain=intercelestial.com|pahe.plus
+@@/^https\:\/\/intercelestial\.com\/\?ll_w=[a-f0-9]{32}\.(started|post_1)\.[a-f0-9]{16}$/$beacon,xhr,image,domain=intercelestial.com
+@@/^https\:\/\/intercelestial\.com\/\?[a-z]{2}=[a-f0-9]{49}$/$beacon,xhr,image,domain=intercelestial.com
 @@||pahe.plus/cloud_theme/build/js/script.min.js?ver=6.6.3|$script,1p
 @@||pahe.plus/build/js/dashboard.min.js?ver=6.6.3|$script,1p
 @@||pahe.plus/links/go|$xhr,1p
@@ -505,7 +508,6 @@ intercelestial.com,pahe.plus##+js(set, onclick, null)
 intercelestial.com,pahe.plus##+js(set, onmousedown, null)
 intercelestial.com,pahe.plus##+js(trusted-prevent-dom-bypass, Node.prototype.appendChild, HTMLFormElement.prototype.submit HTMLFormElement.prototype.requestSubmit)
 intercelestial.com,pahe.plus##+js(trusted-prevent-dom-bypass, Element.prototype.append, HTMLFormElement.prototype.submit HTMLFormElement.prototype.requestSubmit)
-/^https?:\/\/[^\/]+\/[g-z][0-9a-z_-]{11,12}\/[0-9a-f]{10}(?:\.js)?(?:\?[^\/]*)?$/$popup,domain=intercelestial.com|pahe.plus
 linegee.net,intercelestial.com,teknoasian.com##.right-sidebar.penci_sidebar.container,.penci-home-popular-posts.container,p,ul,li,[href*="s0-greate"],#sidebar,.post-pagination,.single-breadcrumb.penci-breadcrumb.container,.penci-move-title-above.post-image,#footer-section, .post-related, #comments, .post-share.tags-share-box, .alignleft.wp-caption
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(nowoif)
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[style*="display: block !important;"]:shadow([id])
@@ -514,9 +516,10 @@ linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(set, navigator.user
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(acs, atob, /__|aHR/)
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfractal.com"]
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
-intercelestial.com##+js(rmnt, script, /^/, excludes, /^(\(function\(\){try\{var \w=performance\.getEntriesByType.{393\,410}\)\{\}\}\)\(\)\;|xq\.submit\(\)|xxc\.click\(\)|\(function\(\)\{var \w=\"\/\?ll_w=[a-f0-9]{32}\..{20\,50}navigator\.sendBeacon\)navigator\.sendBeacon.{128}|\s+var LLPayload \= \'[a-f0-9]{32}\'.+LLNonce.+buttonText1.{10190\,10210})$/s)
+intercelestial.com##+js(rmnt, script, /^/, excludes, /^(\(function\(\){try\{var \w=performance\.getEntriesByType\('navigation'\)\[0\]\;if\(\!\w\|\|\w\.type\!\=\='reload'\)return\;var \w=\(sessionStorage\.getItem\('ll_r'\).{280\,300}\.submit\(\)\;\}catch\(\w\)\{\}\}\)\(\)\;|xq\.submit\(\)|xxc\.click\(\)|\(function\(\)\{var \w=\"\/\?ll_w=[a-f0-9]{32}\..{20\,50}navigator\.sendBeacon\)navigator\.sendBeacon.{128}|\s+var LLPayload \= \'[a-f0-9]{32}\'.+LLNonce.+buttonText1.{10190\,10210})$/s)
 pahe.plus##+js(rmnt, script, /_0x|-0x|0x1|decodeURIComponent|getAttribute|innerHTML\;|parentNode|removeChild|insertBefore|TextDecoder|Int8Array|\(window\)|contact-form-|isFinite|getResponseHeader|atob|while|charCodeAt|stylesheet|firstChild|GHIJKLMN|charAt|fromCharCode|\>\>|Math\.floor|break|\]\}return |fromCodePoint|\.text\=|window\,document|reverse|continue|forEach|this|\)\]\;for|\[\(\"|\[\s*('|"|`)\s*[a-z]+/)
 *$csp=script-src 'unsafe-inline'; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; frame-src 'none',domain=intercelestial.com
+*$popup,domain=intercelestial.com|pahe.plus
 intercelestial.com,pahe.plus##^meta[name]
 intercelestial.com,pahe.plus##^template
 intercelestial.com,pahe.plus##^:xpath('//*[@*[starts-with(name(),"on") and string-length()>700]]')
@@ -549,23 +552,24 @@ intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la#
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-prevent-dom-bypass, Element.prototype.before, Node.prototype.appendChild Element.prototype.prepend Element.prototype.append Node.prototype.insertBefore Element.prototype.after Element.prototype.before Function.prototype.toString fetch Object.getOwnPropertyDescriptor Object.prototype.hasOwnProperty Array.isArray Element.prototype.attachShadow)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##html > :not(head):not(body)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##html iframe:not([src^="https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/"][sandbox][style="border: medium; overflow: hidden; width: 300px; height: 65px; max-width: 100%;"]:not([srcdoc], [referrerpolicy]), [src^="https://newassets.hcaptcha.com/captcha/v"][title]:not([srcdoc], [referrerpolicy]))
-clksz.com##:matches-path(/\w{8}/) body > div[id="td-outer-wrap"]:first-child > div[class="td-header-wrap td-header-style-6 "]:first-child > div:first-child + div[class="container"] > div[class="row"]:first-child > div[class="col-md-10 col-md-offset-1"] > div[class="box-main"]:first-child > .row > #link-view:others()
-clksz.com##:matches-path(/\w{8}/) body > div[id="td-outer-wrap"] > div[class="td-header-style-6 "]:first-child > div:first-child + div[class="container"] > div[class="row"]:only-child > div[class="col-md-10 col-md-offset-1"]:only-child > div[class="box-main"]:first-child:others()
+clksz.com,srnky.com##:matches-path(/\w{8}/) body > div[id="td-outer-wrap"]:first-child > div[class="td-header-wrap td-header-style-6 "]:first-child > div:first-child + div[class="container"] > div[class="row"]:first-child > div[class="col-md-10 col-md-offset-1"] > div[class="box-main"]:first-child > .row > #link-view:others()
+clksz.com,srnky.com##:matches-path(/\w{8}/) body > div[id="td-outer-wrap"] > div[class="td-header-style-6 "]:first-child > div:first-child + div[class="container"] > div[class="row"]:only-child > div[class="col-md-10 col-md-offset-1"]:only-child > div[class="box-main"]:first-child:others()
+clksz.com,srnky.com##:matches-path(/\w{8}/) div[class="row"]:only-child > div[class="col-md-10 col-md-offset-1"]:only-child > div[class="box-main"] > *:not(h4:has(+ a + span[id="countdown"][class="countdown"] > [id="timer"][class="timer"]), span[id="countdown"][class="countdown"]:has(> [id="timer"][class="timer"]:first-child + br:last-child), center:not([id], [class]):has(> div[style="margin-top: 3px; margin-bottom: 3px;"]:only-child > button[id][class^="btn btn-success btn-lg"][type="button"]:first-child + a:last-child[class="get-link disabled"]))
 clksz.com##:matches-path(/\w{8}/) #link-view > *:not(p:first-child:has(+ a + form + br + script:last-child), form[action][method="POST"]:has(> input[name="token"][value] + [name="mysite"] + [name="c_d"] + [name="c_t"] + [name="alias"] + div:last-child > .form-group > button[id].btn-captcha[name="submit"]))
-clksz.com##:matches-path(/\w{8}/) div[class="row"]:only-child > div[class="col-md-10 col-md-offset-1"]:only-child > div[class="box-main"] > *:not(h4:has(+ a + span[id="countdown"][class="countdown"] > [id="timer"][class="timer"]), span[id="countdown"][class="countdown"]:has(> [id="timer"][class="timer"]:first-child + br:last-child), center:not([id], [class]):has(> div[style="margin-top: 3px; margin-bottom: 3px;"]:only-child > button[id][class^="btn btn-success btn-lg"][type="button"]:first-child + a:last-child[class="get-link disabled"]))
-clksz.com##*:shadow(button):remove()
-clksz.com##:matches-path(/\w{8}/) #countdown > #timer > *
-clksz.com##:matches-path(/\w{8}/) .box-main > h4 > *
-clksz.com##:matches-path(/\w{8}/) .box-main > center > div > button > *
-clksz.com##:matches-path(/\w{8}/) #link-view > p > *
-clksz.com##:matches-path(/\w{8}/) #link-view > form > *:not(div[class=""]:has(#captchaShortlink[style="display: inline-block;"]))
-clksz.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > *:not(div[class="form-group text-center"]:has(#captchaShortlink:only-child))
-clksz.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > *:not(div[class="form-group text-center"]:has(#captchaShortlink:only-child), button[id][name="submit"].btn-captcha:has(+ script:last-child))
-clksz.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > .form-group > #captchaShortlink > *:not(div:first-child:has(> div:empty:first-child + input[id^="cf-chl-widget-"][type="hidden"][name="cf-turnstile-response"]:last-child))
-clksz.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > .form-group > #captchaShortlink > div > *:not(div:first-child:empty:has(+ input[id^="cf-chl-widget-"][type="hidden"][name="cf-turnstile-response"]:last-child))
-clksz.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > .form-group > #captchaShortlink > div > div > *
-clksz.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > button > *
-intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##* > style:first-child + template + style + div[style*="position"]
+srnky.com##:matches-path(/\w{8}/) #link-view > *:not(p:first-child:has(+ a + form + br + script:last-child), form[action][method="POST"]:has(> input[name="token"][value] + [name="mysite"] + [name="c_d"] + [name="c_t"] + [name="ad_type"] + [name="visit_token"] + [name="alias"] + div:last-child > .form-group > button[id].btn-captcha[name="submit"]))
+clksz.com,srnky.com##*:shadow(button):remove()
+clksz.com,srnky.com##:matches-path(/\w{8}/) #countdown > #timer > *
+clksz.com,srnky.com##:matches-path(/\w{8}/) .box-main > h4 > *
+clksz.com,srnky.com##:matches-path(/\w{8}/) .box-main > center > div > button > *
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > p > *
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > *:not(div[class=""]:has(#captchaShortlink[style="display: inline-block;"]))
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > *:not(div[class="form-group text-center"]:has(#captchaShortlink:only-child))
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > *:not(div[class="form-group text-center"]:has(#captchaShortlink:only-child), button[id][name="submit"].btn-captcha:has(+ script:last-child))
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > .form-group > #captchaShortlink > *:not(div:first-child:has(> div:empty:first-child + input[id^="cf-chl-widget-"][type="hidden"][name="cf-turnstile-response"]:last-child))
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > .form-group > #captchaShortlink > div > *:not(div:first-child:empty:has(+ input[id^="cf-chl-widget-"][type="hidden"][name="cf-turnstile-response"]:last-child))
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > .form-group > .form-group > #captchaShortlink > div > div > *
+clksz.com,srnky.com##:matches-path(/\w{8}/) #link-view > form > div[class=""] > button > *
+intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##[aria-label]:has(h2)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Element.prototype.setAttribute, /^[Ss][Rr][Cc][Dd][Oo][Cc]$/, abort)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Node.prototype.appendChild, /^ov$/, abort)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Node.prototype.insertBefore, /^ov$/, abort)
@@ -592,9 +596,9 @@ intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la#
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Object.create, null, abort, /^stackDepth:\d+(?:\t [^\t]*(?:injectedScript|inlineScript)[^\t]*)*\t (?:[^\t .]*[<\/] )?https?:\/\/[^\t ]+\/script\.min\.js[^\t]*(?:\t [^\t]*\/script\.min\.js[^\t]*)*$/)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Object.setPrototypeOf, |null, abort, /^stackDepth:\d+(?:\t [^\t]*(?:injectedScript|inlineScript)[^\t]*)*\t (?:[^\t .]*[<\/] )?https?:\/\/[^\t ]+\/script\.min\.js[^\t]*(?:\t [^\t]*\/script\.min\.js[^\t]*)*$/)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Reflect.setPrototypeOf, |null, abort, /^stackDepth:\d+(?:\t [^\t]*(?:injectedScript|inlineScript)[^\t]*)*\t (?:[^\t .]*[<\/] )?https?:\/\/[^\t ]+\/script\.min\.js[^\t]*(?:\t [^\t]*\/script\.min\.js[^\t]*)*$/)
-intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Document.prototype.write, |/[Ss][Hh][Aa][Dd][Oo][Ww][Rr][Oo][Oo][Tt]/, abort)
+! intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Document.prototype.write, |/[Ss][Hh][Aa][Dd][Oo][Ww][Rr][Oo][Oo][Tt]/, abort)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Document.prototype.writeln, |/[Ss][Hh][Aa][Dd][Oo][Ww][Rr][Oo][Oo][Tt]/, abort)
-intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Document.prototype.write, /<[Tt][Ee][Mm][Pp][Ll][Aa][Tt][Ee]\s*$/, abort)
+! intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, Document.prototype.write, /<[Tt][Ee][Mm][Pp][Ll][Aa][Tt][Ee]\s*$/, abort)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##:xpath('//*[contains(local-name(),"-")][@class][not(@id)][contains(@style,"z-index")]')
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##html *:not(iframe)[class]:not([id])[style*="z-index:"][style*="position:"]:not(:has(iframe))
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##*:has(> style:first-child:has-text(all:initial))
@@ -609,6 +613,8 @@ intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la#
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, CSSStyleSheet.prototype.addRule, /^/, abort)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, CSSGroupingRule.prototype.insertRule, /^/, abort)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(aopw, document.adoptedStyleSheets)
+intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(aopw, CSSStyleRule.prototype.selectorText)
+intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(aopr, CSSStyleRule.prototype.style)
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, CustomElementRegistry.prototype.define, /^/, abort, /\/script\.min\.js/)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##html :not(:defined)
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##html *:not(iframe):not(:has(iframe[src*="captcha"], iframe[src^="https://challenges.cloudflare.com/"])):matches-css(z-index: /^\d{5,}$/)
@@ -618,8 +624,9 @@ intercelestial.com,srnky.com,clksz.com,aii.sh,lnbzi.com##html *:matches-css(posi
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##html:style(overflow: auto !important)
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##body:style(overflow: auto !important)
 @@.js$xhr,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
-$script,1p,replace=/\;\s*try.{200,1200}window\[\'\w+\'\].*(arguments:|\?\[\]:arguments).{200,600}catch.*?\}/;/sg,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
-$script,1p,replace=/(?<=[;}])(?=(?:\w+ \w+=)?(?:window\[\w+\]=)?\(function\(\)\{var (\w+)=\{\};return \1\['_(?:'\+')?_)/return;/g,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/\;\s*try.{10,50}try.{80,380}(\?|=|return )String\.fromCharCode.*\[\'charAt\'\].{100,1000}catch.{1,50}\}\s/;/sg,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/(?<=[;}])try\{(?=(?:(?!try\{).){0,500}?'c'\+Math\['random'\]\(\)\['toString'\]\()/return;try{/gs,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/try\{\w+\(\);\}(?=catch\(\w+\)\{try\{\w+\[\w+\]=\{'stage':'error')/try{}/g,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 pinterest.com##+js(trusted-rpnt, script, requestAnimationFrame(function(), /*start*/(()=>{"use strict";const t=JSON.parse\,e=new TextDecoder\,r=/^[a-z][0-9a-z]{7}$/\,o=["is_promoted"\,"isPromoted"\,"is_third_party_ad"\,"isThirdPartyAd"];let n=null;const c=XMLHttpRequest.prototype.setRequestHeader;function s(r\,o){try{const n=atob(r.replace(/[^-\w]/g\,"").replace(/-/g\,"+").replace(/_/g\,"/"))\,c=n.charCodeAt(0)|n.charCodeAt(1)<<8|n.charCodeAt(2)<<16;let s=2166136261;for(let t=0;t<o.length;t++)s=Math.imul(s+o.charCodeAt(t)+1\,16777619);s+=Math.imul(c+1\,2654435761);let i=3;const a=()=>(s=Math.imul(s\,1664525)+1013904223\,n.charCodeAt(i++)-(s>>>24)&255)\,l=a()|a()<<8|a()<<16;if(!(l>1)||6+l>n.length)return null;const u=new Uint8Array(l);for(let t=0;t<l;t++)u[t]=a();return t(e.decode(u))}catch{return null}}XMLHttpRequest.prototype.setRequestHeader=function(t\,e){return"x-pinterest-rk"===String(t).toLowerCase()&&(n=e)\,c.call(this\,t\,e)};const i=t=>o.some((e=>!0===t[e]));function a(t\,e){if(!t||"object"!=typeof t||Array.isArray(t))return!1;if(i(t))return!0;for(const[o\,n]of Object.entries(t))if("string"==typeof n&&r.test(o))for(const t of e){const e=s(n\,t);if(e)return i(e)}return!1}function l(t\,e){if(!t||"object"!=typeof t)return 0;let r=0;if(Array.isArray(t))for(let o=t.length-1;o>=0;o--)a(t[o]\,e)?(t.splice(o\,1)\,r++):r+=l(t[o]\,e);else for(const o of Object.values(t))r+=l(o\,e);return r}JSON.parse=function(e\,r){const o=t.call(this\,e\,r);try{if("string"==typeof e&&e.includes('"pin"')){n=o?.client_context?.app_version||n;const t=Array.from(document.scripts\,(t=>t.nonce));l(o\,[...new Set([n\,...t])].filter(Boolean).map((t=>`${t}:adFieldsPack`)))}}catch(t){}return o}})();document.currentScript.textContent=document.currentScript.textContent.replace(/\/\*start\*\/(.*)\/\*end\*\//\,"");/*end*/requestAnimationFrame(function(), sedCount, 1)
 ||adwell.app^$3p,badfilter
 ||adwell.app/sdk.js
