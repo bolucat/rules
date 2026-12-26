@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - fr
-// @version         4.5.1.6
+// @version         4.5.1.7
 // @description     Bypass Paywalls of French language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.fr.user.js
@@ -1176,6 +1176,12 @@ else if (matchDomain('lefigaro.fr')) {
         }
       }
     }
+  } else if (window.location.pathname.startsWith('/fig-data/')) {
+    let fig_data_paywall = document.querySelector('aside#fig-premium-paywall');
+    removeDOMElement(fig_data_paywall);
+    let fig_data_nofix = document.querySelector('div#premium_paywall');
+    if (fig_data_nofix)
+      header_nofix('div#chapo', '', 'BPC > no fix (use reader mode for text)');
   }
   let ads = 'div.fig-ad-content';
   hideDOMStyle(ads);
