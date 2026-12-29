@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.1.9
+// @version         4.5.2.0
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -3138,14 +3138,17 @@ else if (matchDomain('indianexpress.com')) {
 }
 
 else if (matchDomain('indiatoday.in')) {
-  if (window.location.pathname.match(/(\/amp)?\/magazine\//)) {
-    let url = window.location.href;
-    if (!url.includes('/amp/')) {
-      amp_redirect('div#csc-paywall');
+  let pathname = window.location.pathname;
+  if (pathname.includes('/magazine/')) {
+    if (!pathname.startsWith('/amp/')) {
+      amp_redirect('div.paywall', '', '/amp' + pathname);
     } else {
-      amp_unhide_access_hide('="granted"', '="NOT NOT granted"', 'div[class^="wrapper_main-container_"], div.readmore__box');
+      let ads = 'div[class^="wrapper_main-container_"], div.readmore__box, div.non-paywall';
+      hideDOMStyle(ads, 2);
     }
   }
+  let ads = 'div.ads__container';
+  hideDOMStyle(ads);
 }
 
 else if (matchDomain('infzm.com')) {

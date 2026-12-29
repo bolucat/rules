@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - de/at/ch
-// @version         4.5.1.3
+// @version         4.5.2.0
 // @description     Bypass Paywalls of German language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.de.user.js
@@ -431,6 +431,28 @@ else if (matchDomain('handelsblatt.com')) {
           if (article) {
             let url = window.location.href;
             article.before(googleSearchToolLink(url));
+          }
+          let audio_tts = document.querySelector('app-toolbar-audio-controls');
+          if (audio_tts) {
+            let art_match = window.location.pathname.match(/\/(\d+)\.html/);
+            if (art_match) {
+              let article_id = art_match[1];
+              let url_audio = 'https://content.api.handelsblatt.io/api/v1/hb/articles/' + article_id + '/audios';
+              fetch(url_audio)
+              .then(response => {
+                if (response.ok) {
+                  response.json().then(json => {
+                    let audio_src = getNestedKeys(json, 'audios.0.url');
+                    if (audio_src) {
+                      let audio_new = document.createElement('audio');
+                      audio_new.src = audio_src;
+                      audio_new.setAttribute('controls', '');
+                      audio_tts.parentNode.replaceChild(audio_new, audio_tts);
+                    }
+                  })
+                }
+              })
+            }
           }
         }
       }, (i + 1) * 1000);
