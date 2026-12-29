@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.2.0
+// @version         4.5.2.1
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -211,7 +211,7 @@ if (matchDomain('medium.com') || matchDomain(medium_custom_domains) || document.
     let header = paywall.querySelector('h1');
     if (header) {
       header.before(externalLink(['freedium-mirror.cfd'], 'https://{domain}/{url}', url, 'BPC > Try for full article text:'));
-      header.before(externalLink(['freedium-mirror-web.vercel.app'], 'https://{domain}/read?url={url}', url, 'BPC > Try for full article text:'));
+      //header.before(externalLink(['freedium-mirror-web.vercel.app'], 'https://{domain}/read?url={url}', url, 'BPC > Try for full article text:'));
     }
   }
   window.setTimeout(function () {
@@ -2099,18 +2099,22 @@ else if (matchDomain('bloomberg.com')) {
     }
   }
   let footnote_nr = 0;
+  let footnotes_cont = document.createElement('div');
+  footnotes_cont.style = 'margin: auto;';
   let footnotes = document.createElement('ol');
   footnotes.style = 'font-style: italic; margin: 20px 0px; list-style-type: decimal;';
-  let url = window.location.href;
-  if (url.match(/s\/\d{4}-/)) {
+  footnotes_cont.appendChild(footnotes);
+  let pathname = window.location.pathname;
+  let art_path = pathname.match(/\/(articles|features|newsletters)\//) || (!pathname.includes('/live-blog/') && pathname.match(/\/\d{4}-\d{2}-\d{2}\//));
+  if (art_path) {
     let json_next_script = document.querySelector('script#__NEXT_DATA__');
     if (json_next_script) {
       try {
         let json = JSON.parse(json_next_script.text);
-        let json_pars = json.props.pageProps.story.body.content;
+        let json_pars = getNestedKeys(json, 'props.pageProps.story.body.content');
         let article_pars = document.querySelectorAll('div > p[class^="ArticleBodyText_"]');
         let article;
-        if (article_pars.length && (article_pars.length < 5) && json_pars.length) {
+        if (article_pars.length && (article_pars.length < 5) && json_pars && json_pars.length) {
           let par_class = article_pars[0].getAttribute('class');
           article = article_pars[0].parentNode;
           article.style = '-webkit-mask-image: none !important; mask-image: none !important;';
@@ -2154,6 +2158,12 @@ else if (matchDomain('bloomberg.com')) {
               elem.style = 'font-weight: bold;';
             if (['heading', 'paragraph'].includes(par.type) && par.content) {
               addPar(par.content, elem);
+            } else if (par.type === 'text' && par.value) {
+              if (par.value.trim()) {
+                let sub_elem = document.createElement('span');
+                span.innerText = par.value;
+                elem.appendChild(sub_elem);
+              }
             } else if (par.type === 'hr') {
               let sub_elem = document.createElement('hr');
               elem.appendChild(sub_elem);
@@ -2192,12 +2202,12 @@ else if (matchDomain('bloomberg.com')) {
               }
             } else if (!['ad', 'inline-newsletter', 'inline-recirc', 'tabularData'].includes(par.type))
               console.log(par);
-            if (elem.hasChildNodes)
+            if (elem.hasChildNodes())
               article.appendChild(elem);
           }
           removeDOMElement(...article_pars);
           if (footnote_nr)
-            article.appendChild(footnotes);
+            article.appendChild(footnotes_cont);
         }
       } catch (err) {
         console.log(err);
@@ -2344,14 +2354,6 @@ else if (matchDomain('bloomberg.com')) {
   let shimmering = 'article.first-story div[class*="Placeholder_placeholderParagraphWrapper-"]';
   let ads = 'div[data-ad-status], div[data-ad-type], div[class*="FullWidthAd_"], div.adWrapper, div.dvz-v0-ad';
   hideDOMStyle([paywall_sel, leaderboard, shimmering, ads].join(','));
-}
-
-else if (matchDomain('bloombergadria.com')) {
-  let article_hidden = document.querySelector('article.single-news[style]');
-  if (article_hidden)
-    article_hidden.removeAttribute('style');
-  let ads = '.banner';
-  hideDOMStyle(ads);
 }
 
 else if (matchDomain('bostonglobe.com')) {
@@ -4714,7 +4716,7 @@ else if (matchDomain('theglobeandmail.com')) {
     try {
       let json = JSON.parse(fusion_script.text.split('Fusion.globalContent=')[1].split(';Fusion.')[0]);
       window.setTimeout(function () {
-        let audio_tts = document.querySelector('div#audio-panel > p[class*="LoginCopy"]');
+        let audio_tts = document.querySelector('div#audio-panel > div[class*="LoginCopy"]');
         if (audio_tts) {
           let audio_json = getNestedKeys(json, 'additional_properties.audio.tts');
           if (audio_json) {
