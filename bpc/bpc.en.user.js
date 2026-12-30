@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.2.1
+// @version         4.5.2.2
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -704,7 +704,7 @@ else {
   }
 }
 
-} else if ((window.location.hostname.match(/\.(ie|uk)$/) && !matchDomain(['vogue.co.uk'])) || matchDomain(['autosport.com', 'dailymail.com', 'decanter.com', 'economist.com', 'fnlondon.com', 'ft.com', 'gbnews.com', 'granta.com', 'iai.tv', 'irishexaminer.com', 'motorsportmagazine.com', 'newstatesman.com', 'scotsman.com', 'tes.com', 'the-independent.com', 'the-tls.com', 'thelawyer.com', 'unherd.com', 'worldeconomics.com'])) {//united kingdom/ireland
+} else if ((window.location.hostname.match(/\.(ie|uk)$/) && !matchDomain(['vogue.co.uk'])) || matchDomain(['autosport.com', 'dailymail.com', 'decanter.com', 'economist.com', 'fnlondon.com', 'ft.com', 'gbnews.com', 'granta.com', 'iai.tv', 'irishexaminer.com', 'motorsportmagazine.com', 'newstatesman.com', 'scotsman.com', 'tes.com', 'the-independent.com', 'the-tls.com', 'thebookseller.com', 'thelawyer.com', 'unherd.com', 'worldeconomics.com'])) {//united kingdom/ireland
 
 if (matchDomain('autocar.co.uk')) {
   let paywall = document.querySelector('div.ms-block, div.register-block');
@@ -1267,20 +1267,20 @@ else if (matchDomain('thenewslens.com')) {
   }
 }
 
-else if (matchDomain('thestage.co.uk')) {
-  func_post = function () {
-    let paywall = document.querySelector(paywall_sel);
-    if (paywall) {
-      removeDOMElement(paywall);
-      let article = document.querySelector(article_sel);
-      if (article)
-        article.before(googleSearchToolLink(url));
-    }
-  }
+else if (matchDomain(['thestage.co.uk', 'thebookseller.com'])) {
   let paywall_sel = 'div#ao-MeteringDNAllow';
   let article_sel = 'div[id^="aos-FeatureArticle2Col-"], div[id^="aos-ReviewArticle-"]';
-  let url = window.location.href;
-  getArchive(url, paywall_sel, '', article_sel);
+  let paywall = document.querySelector(paywall_sel);
+  if (paywall) {
+    let article = document.querySelector(article_sel);
+    if (article) {
+      let url = window.location.href;
+      article.before(googleSearchToolLink(url));
+      getArchive(url, paywall_sel, '', article_sel);
+    }
+  }
+  addStyle('div.aos-TAC {text-align: unset !important;}');
+  hideDOMStyle('div#aos-OverlayPanel');
 }
 
 else if (matchDomain(['thesun.co.uk', 'thesun.ie', 'thescottishsun.co.uk'])) {
