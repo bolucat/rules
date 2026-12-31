@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Bypass Paywalls Clean - en
-// @version         4.5.2.2
+// @version         4.5.2.3
 // @description     Bypass Paywalls of English (& other) language news sites
 // @author          magnolia1234
 // @downloadURL     https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=userscript/bpc.en.user.js
@@ -737,31 +737,16 @@ else if (matchDomain('autosport.com')) {
 }
 
 else if (matchDomain(['belfasttelegraph.co.uk', 'independent.ie'])) {
-  func_post = function () {
-    let article = document.querySelector(article_sel);
-    if (article) {
-      article.querySelectorAll('img[loading="lazy"][style][src$="-placeholder.svg"]').forEach(e => e.remove());
-      if (mobile) {
-        let next = document.querySelector('div#__next');
-        if (next)
-          article.style = 'margin: 10px; width: ' + (next.offsetWidth - 20) + 'px';
-        let lazy_images = article.querySelectorAll('img[loading="lazy"][style]');
-        for (let elem of lazy_images) {
-          elem.style = 'width: 95%;';
-          elem.parentNode.style = 'border: none;';
-        }
-      }
-    }
-  }
   let url = window.location.href;
-  let paywall_sel = 'div#flip-pay:not(:empty)';
-  let paywall = document.querySelector(paywall_sel);
-  let article_sel = 'article section';
+  let paywall = document.querySelector('div#flip-pay:not(:empty)');
   if (paywall) {
-    let article = document.querySelector(article_sel);
-    if (article)
+    removeDOMElement(paywall);
+    let article = document.querySelector('article section');
+    if (article) {
+      article.parentNode.removeAttribute('class');
       article.before(googleSearchToolLink(url));
-    getArchive(url, paywall_sel, '', article_sel);
+      article.before(externalLink(['unwall.app'], 'https://{domain}/{url}', url, 'BPC > Try for full article text:'));
+    }
   }
   let ads = 'div.mh-ad-label';
   hideDOMStyle(ads);
@@ -4137,16 +4122,6 @@ else if (matchDomain('slideshare.net')) {
   let limit_overlay = document.querySelector('.limit-overlay');
   if (limit_overlay)
     limit_overlay.classList.remove('limit-overlay');
-}
-
-else if (matchDomain('sloanreview.mit.edu')) {
-  if (window.location.pathname.startsWith('/article/')) {
-    window.setTimeout(function () {
-      let pars = document.querySelectorAll('div.article-content > p');
-      if (pars.length && pars.length < 7)
-        refreshCurrentTab();
-    }, 1000);
-  }
 }
 
 else if (matchDomain('sofrep.com')) {
